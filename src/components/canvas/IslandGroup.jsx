@@ -32,25 +32,24 @@ function IslandLandmark({ type }) {
           <meshStandardMaterial color="#e7e5e4" />
         </mesh>
       );
-    // TODO: Add cases for 'THEATER', 'LABORATORY', and 'MUSEUM'
     case 'THEATER':
       return (
-        <mesh position={[0,1.4, 0]}>
-          <coneGeometry args={[0.45, 0.14, 48, 8]} />
+        <mesh position={[0, 1.4, 0]}>
+          <torusKnotGeometry args={[0.45, 0.14, 48, 8]} />
           <meshStandardMaterial color="#f29261" />
         </mesh>
       );
-      case 'LABORATORY':
+    case 'LABORATORY':
       return (
-        <mesh position={[0,1.4, 0]}>
-          <coneGeometry args={[0.7, 0]} />
+        <mesh position={[0, 1.4, 0]}>
+          <octahedronGeometry args={[0.7, 0]} />
           <meshStandardMaterial color="#421de7" />
         </mesh>
       );
-      case 'MUSEUM':
+    case 'MUSEUM':
       return (
-        <mesh position={[0,1.15, 0]}>
-          <coneGeometry args={[1.1, 0.9, 1.1]} />
+        <mesh position={[0, 1.15, 0]}>
+          <boxGeometry args={[1.1, 0.9, 1.1]} />
           <meshStandardMaterial color="#d9ef4d" />
         </mesh>
       );
@@ -71,8 +70,8 @@ export function IslandGroup() {
           position={genre.position}
           onClick={(e) => {
             e.stopPropagation();
-            if (phase ==='GREETING') {
-                sailToGenre(genre.id);
+            if (phase === 'GREETING') {
+              sailToGenre(genre.id);
             }
           }}
         >
@@ -90,24 +89,28 @@ export function IslandGroup() {
 
           <IslandLandmark type={genre.landmarkType} />
 
-          {/* Floating Island Nameplate */}
-          <Html position={[0, 2.5, 0]} center distanceFactor={14}>
-            <button
-              onClick={() => phase === 'GREETING' && sailToGenre(genre.id)}
-              style={{
-                padding: '4px 10px',
-                borderRadius: '999px',
-                border: `2px solid ${genre.boardTheme.border}`,
-                background: genre.boardTheme.bg,
-                color: genre.boardTheme.accent,
-                fontWeight: 'bold',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {genre.label}
-            </button>
-          </Html>
+          {/* Floating Island Nameplate (kept below UI overlays via zIndexRange) */}
+          {phase === 'GREETING' && (
+            <Html position={[0, 2.5, 0]} center distanceFactor={14} zIndexRange={[1, 10]}>
+              <button
+                onClick={() => sailToGenre(genre.id)}
+                style={{
+                  padding: '5px 12px',
+                  borderRadius: '999px',
+                  border: `2px solid ${genre.boardTheme.border}`,
+                  background: genre.boardTheme.bg,
+                  color: genre.boardTheme.accent,
+                  fontWeight: 'bold',
+                  fontSize: '0.85rem',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  boxShadow: '0 3px 8px rgba(0,0,0,0.2)',
+                }}
+              >
+                {genre.label || genre.title || 'World Geography'}
+              </button>
+            </Html>
+          )}
         </group>
       ))}
     </group>

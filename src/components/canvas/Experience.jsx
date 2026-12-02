@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Sky } from '@react-three/drei';
 import * as THREE from 'three';
 import { Ocean } from './Ocean';
@@ -12,25 +12,61 @@ export function Experience() {
   const controlsRef = useRef();
   const phase = useGameStore((s) => s.phase);
   const selectedGenreId = useGameStore((s) => s.selectedGenreId);
+  const aspect = useThree((s) => s.viewport.aspect);
 
   useFrame((state, delta) => {
-  const step = Math.min(delta * 2, 1);
-  const targetPos = new THREE.Vector3(0, 6, 11);
-  const lookAtTarget = new THREE.Vector3(0, 0, 0);
+    const step = Math.min(delta * 2.5, 1);
 
-  if (phase === 'SAILING' || phase === 'GENRE_HUB') {
-    const genre = GENRES.find((g) => g.id === selectedGenreId);
-    if (genre) {
-      targetPos.set(genre.position[0], genre.position[1] + 5, genre.position[2] + 8);
-      lookAtTarget.set(...genre.position);
+    // Scale camera distance & FOV smoothly with browser tab aspect ratio
+    const narrowScale = aspect < 1.3 ? 1.3 / Math.max(aspect, 0.6) : 1;
+    const targetFov = aspect < 1.2 ? 58 : 50;
+    if (Math.abs(state.camera.fov - targetFov) > 0.1) {
+      state.camera.fov = THREE.MathUtils.lerp(state.camera.fov, targetFov, step);
+      state.camera.updateProjectionMatrix();
     }
-  }
 
-  state.camera.position.lerp(targetPos, step);
+    const targetPos = new THREE.Vector3(0, 13 * narrowScale, 21 * narrowScale);
+    const lookAtTarget = new THREE.Vector3(0, 0, -0.5);
 
-  if (controlsRef.current) {
-    controlsRef.current.target.lerp(lookAtTarget, step);
-    controlsRef.current.update();
-  }
-    });
+    const [bx, , bz] = useGameStore.getState().boatPos || [0, 0, 2];
+    const genre = GENRES.find((g) => g.id === selectedGenreId);
+
+    if (phase === 'SAILING' && genre) {
+      targetPos.set(bx * 0.85, 7 * narrowScale, bz + 10 * narrowScale);
+      lookAtTarget.set(
+        THREE.MathUtils.lerp(bx, genre.position[0], 0.35),
+        0.5,
+        THREE.MathUtils.lerp(bz, genre.position[2], 0.35)
+      );
+    } else if ((phase === 'GENRE_HUB' || phase === 'PLAYING' || phase === 'SUMMARY') && genre) {
+      targetPos.set(genre.position[0], genre.position[1] + 5.5, genre.position[2] + 9);
+      lookAtTarget.set(genre.position[0], 0.8, genre.position[2]);
+    }
+
+    state.camera.position.lerp(targetPos, step);
+
+    if (controlsRef.current) {
+      controlsRef.current.target.lerp(lookAtTarget, step);
+      controlsRef.current.update();
+    }
+  });
+
+  return (
+    <>
+      <Sky sunPosition={[10, 20, 10]} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[10, 15, 10]} intensity={1.2} />
+
+      <Ocean />
+      <IslandGroup />
+      <BananaBoatRig />
+
+      <OrbitControls
+        ref={controlsRef}
+        maxPolarAngle={Math.PI / 2.2}
+        minDistance={4}
+        maxDistance={55}
+      />
+    </>
+  );
 }
