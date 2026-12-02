@@ -33,6 +33,27 @@ function IslandLandmark({ type }) {
         </mesh>
       );
     // TODO: Add cases for 'THEATER', 'LABORATORY', and 'MUSEUM'
+    case 'THEATER':
+      return (
+        <mesh position={[0,1.4, 0]}>
+          <coneGeometry args={[0.45, 0.14, 48, 8]} />
+          <meshStandardMaterial color="#f29261" />
+        </mesh>
+      );
+      case 'LABORATORY':
+      return (
+        <mesh position={[0,1.4, 0]}>
+          <coneGeometry args={[0.7, 0]} />
+          <meshStandardMaterial color="#421de7" />
+        </mesh>
+      );
+      case 'MUSEUM':
+      return (
+        <mesh position={[0,1.15, 0]}>
+          <coneGeometry args={[1.1, 0.9, 1.1]} />
+          <meshStandardMaterial color="#d9ef4d" />
+        </mesh>
+      );
     default:
       return null;
   }
@@ -50,7 +71,9 @@ export function IslandGroup() {
           position={genre.position}
           onClick={(e) => {
             e.stopPropagation();
-            // TODO: Only call sailToGenre(genre.id) if phase === 'GREETING'
+            if (phase ==='GREETING') {
+                sailToGenre(genre.id);
+            }
           }}
         >
           {/* Sandy Base */}
