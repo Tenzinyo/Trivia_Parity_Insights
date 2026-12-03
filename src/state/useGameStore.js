@@ -1,42 +1,69 @@
 import { create } from 'zustand';
 
 export const useGameStore = create((set) => ({
-  // Phases: 'GREETING' -> 'SAILING' -> 'GENRE_HUB' -> 'PLAYING' -> 'SUMMARY'
-  phase: 'GREETING',
+  phase: 'GREETING', // 'GREETING' | 'SAILING' | 'GENRE_HUB' | 'PLAYING' | 'SUMMARY'
   selectedGenreId: null,
   selectedSubGenreId: null,
   difficulty: 'easy',
   score: 0,
-  mascotMood: 'WAVING',
+  mascotMood: 'WAVING', // 'WAVING' | 'IDLE' | 'CHEER' | 'OOPS'
+  boatPos: [0, 0, 2],
 
   sailToGenre: (genreId) =>
     set({
       selectedGenreId: genreId,
-      selectedSubGenreId: null,
       phase: 'SAILING',
-      mascotMood: 'SAILING',
+      mascotMood: 'IDLE',
     }),
 
   arriveAtGenreHub: () =>
     set({
       phase: 'GENRE_HUB',
-      mascotMood: 'IDLE',
+      mascotMood: 'WAVING',
     }),
 
   startTriviaRound: (subGenreId, difficulty) =>
     set({
       selectedSubGenreId: subGenreId,
       difficulty,
-      score: 0,
       phase: 'PLAYING',
+      score: 0,
       mascotMood: 'IDLE',
+    }),
+
+  submitAnswer: (isCorrect) =>
+    set((state) => ({
+      score: isCorrect ? state.score + 100 : state.score,
+      mascotMood: isCorrect ? 'CHEER' : 'OOPS',
+    })),
+
+  clearMascotMood: () =>
+    set({
+      mascotMood: 'IDLE',
+    }),
+
+  finishRound: () =>
+    set({
+      phase: 'SUMMARY',
+      mascotMood: 'WAVING',
     }),
 
   returnToOcean: () =>
     set({
+      phase: 'GREETING',
       selectedGenreId: null,
       selectedSubGenreId: null,
-      phase: 'GREETING',
       mascotMood: 'WAVING',
+    }),
+
+  exitGame: () =>
+    set({
+      phase: 'GREETING',
+      selectedGenreId: null,
+      selectedSubGenreId: null,
+      difficulty: 'easy',
+      score: 0,
+      mascotMood: 'WAVING',
+      boatPos: [0, 0, 2],
     }),
 }));
