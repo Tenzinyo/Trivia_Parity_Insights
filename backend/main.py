@@ -1,23 +1,46 @@
 import uuid
 from typing import Optional
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from services.parser import extract_chunks
 from services.generator import generate_quiz_questions
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from auth import require_teacher
+
+load_dotenv()
 
 app = FastAPI(title="Parity Insights AI Trivia Studio")
 
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5175",
+    "http://127.0.0.1:5175",
+    "https://tenzinyo.github.io",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    origin = request.headers.get("origin", "")
+    headers = {}
+    if origin in ALLOWED_ORIGINS:
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Backend error: {type(exc).__name__}: {exc}"},
+        headers=headers,
+    )
 @app.get("/api/health")
 async def health_check():
     return {"status": "ok"}
@@ -51,7 +74,6 @@ async def create_quiz_from_content(
         chunks=chunks,
         num_questions=max(1, min(num_questions, 25)),
         difficulty=difficulty,
-        model=model,
     )
 
     if not questions:

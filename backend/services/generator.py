@@ -5,17 +5,8 @@ import uuid
 import httpx
 from pydantic import BaseModel, Field
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-LLM_API_URL = (
-    "https://api.groq.com/openai/v1/chat/completions"
-    if GROQ_API_KEY
-    else os.getenv("LLM_API_URL", "http://localhost:11434/v1/chat/completions")
-)
-LLM_MODEL = (
-    os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
-    if GROQ_API_KEY
-    else os.getenv("LLM_MODEL", "llama3.2")
-)
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
+DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
 
 
 class GeneratedQuestion(BaseModel):
@@ -31,55 +22,58 @@ async def generate_quiz_questions(
     chunks: list[dict],
     num_questions: int = 10,
     difficulty: str = "medium",
+    model: str = DEFAULT_MODEL,
 ) -> list[dict]:
     if not chunks:
         return []
 
     tagged_sections = [f"[{c['source']}]\n{c['text']}" for c in chunks]
-    combined_material = "\n\n---\n\n".join(tagged_sections)[:12000]
+    combined_material = "\n\n---\n\n".join(tagged_sections)[:3500]
 
     system_prompt = (
-        "You are a curriculum assessment designer creating classroom trivia questions. "
-        "Generate multiple-choice questions grounded STRICTLY in the provided study text. "
-        "Make the 3 wrong options plausible distractors based on concepts in the text. "
-        "Return ONLY valid JSON with a 'questions' key containing an array of objects with exact fields: "
-        "{prompt: string, options: [4 strings], answerIndex: integer (0-3), "
-        "difficulty: 'easy'|'medium'|'hard', explanation: string, sourceReference: string}."
+        "You create concise classroom multiple-choice questions strictly from the provided text. "
+        "Return ONLY valid JSON with a 'questions' array of objects: "
+        "{prompt: string, options: [4 short strings], answerIndex: 0-3, "
+        "difficulty: 'easy'|'medium'|'hard', explanation: string (1 short sentence), sourceReference: string}."
     )
 
-    headers = {"Content-Type": "application/json"}
-    if GROQ_API_KEY:
-        headers["Authorization"] = f"Bearer {GROQ_API_KEY}"
-
-    async with httpx.AsyncClient(timeout=90.0) as client:
+    user_prompt = (
+        f"Generate {num_questions} '{difficulty}' multiple-choice questions from:\n\n"
+        f"{combined_material}"
+    )
+    print(f"[Generator] Sending {len(combined_material)} chars to {model} for {num_questions} questions...")
+    
+    async with httpx.AsyncClient(timeout=httpx.Timeout(180.0, connect=10.0)) as client:
         response = await client.post(
-            LLM_API_URL,
-            headers=headers,
+            OLLAMA_URL,
             json={
-                "model": LLM_MODEL,
-                "response_format": {"type": "json_object"},
-                "temperature": 0.25,
+                "model": model,
                 "messages": [
                     {"role": "system", "content": system_prompt},
-                    {
-                        "role": "user",
-                        "content": f"Create {num_questions} '{difficulty}' questions from this material:\n\n{combined_material}",
-                    },
+                    {"role": "user", "content": user_prompt},
                 ],
+                "format": "json",
+                "stream": False,
+                "options": {
+                    "temperature": 0.3,
+                    "num_ctx": 4096,
+                    "num_predict": 1400,
+                },
             },
         )
         response.raise_for_status()
-        raw_content = response.json()["choices"][0]["message"]["content"]
+        raw_content = response.json()["message"]["content"]
         parsed = json.loads(raw_content)
 
-    validated = []
+    validated_questions = []
     for item in parsed.get("questions", [])[:num_questions]:
         try:
             q = GeneratedQuestion(**item)
             correct_text = q.options[q.answerIndex]
             shuffled = list(q.options)
             random.shuffle(shuffled)
-            validated.append(
+
+            validated_questions.append(
                 {
                     "id": str(uuid.uuid4()),
                     "prompt": q.prompt,
@@ -93,4 +87,4 @@ async def generate_quiz_questions(
         except Exception:
             continue
 
-    return validated
+    return validated_questions
