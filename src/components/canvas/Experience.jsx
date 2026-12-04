@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, Sky } from '@react-three/drei';
+import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
-import { Ocean } from './Ocean';
+import { WaterWashAndCursor } from './WaterWashAndCursor';
 import { IslandGroup } from './IslandGroup';
 import { BananaBoatRig } from './BananaBoatRig';
 import { useGameStore } from '../../state/useGameStore';
@@ -53,11 +53,18 @@ export function Experience() {
 
   return (
     <>
-      <Sky sunPosition={[10, 20, 10]} />
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[10, 15, 10]} intensity={1.2} />
+      <fog attach="fog" args={['#f5f0e1', 35, 75]} />
+      <ambientLight intensity={0.85} color="#fffdf7" />
+      <directionalLight
+        castShadow
+        position={[10, 18, 10]}
+        intensity={1.1}
+        color="#fff9eb"
+        shadow-mapSize={[1024, 1024]}
+        shadow-radius={6}
+      />
 
-      <Ocean />
+      <WaterWashAndCursor />
       <IslandGroup />
       <BananaBoatRig />
 

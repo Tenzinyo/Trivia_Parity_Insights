@@ -5,42 +5,42 @@ import { detectSubGenre } from './subGenreClassifier.js';
 
 const CATEGORY_MAP = [
   // 1. World Geography
-  { opentdbId: 22, genreId: 'geography', defaultSubGenre: 'continents' },
+  { opentdbId: 22, genreId: 'geography', defaultSubGenre: 'general' },
 
   // 2. History
-  { opentdbId: 23, genreId: 'history', defaultSubGenre: 'world_history' },
-  { opentdbId: 24, genreId: 'history', defaultSubGenre: 'political_history' },
-  { opentdbId: 20, genreId: 'history', defaultSubGenre: 'ancient_civilizations' },
+  { opentdbId: 23, genreId: 'history', defaultSubGenre: 'general' },
+  { opentdbId: 24, genreId: 'history', defaultSubGenre: 'modern' },
+  { opentdbId: 20, genreId: 'history', defaultSubGenre: 'ancient' },
 
   // 3. Sports Arena
-  { opentdbId: 21, genreId: 'sports', defaultSubGenre: 'soccer' },
+  { opentdbId: 21, genreId: 'sports', defaultSubGenre: 'general' },
 
   // 4. Nature & Mountains
-  { opentdbId: 27, genreId: 'nature_mountains', defaultSubGenre: 'nature' },
+  { opentdbId: 27, genreId: 'nature_mountains', defaultSubGenre: 'wildlife' },
 
   // 5. Entertainment
-  { opentdbId: 11, genreId: 'entertainment', defaultSubGenre: 'movies' },
+  { opentdbId: 11, genreId: 'entertainment', defaultSubGenre: 'film' },
   { opentdbId: 12, genreId: 'entertainment', defaultSubGenre: 'music' },
-  { opentdbId: 13, genreId: 'entertainment', defaultSubGenre: 'theater' },
-  { opentdbId: 14, genreId: 'entertainment', defaultSubGenre: 'tv_shows' },
+  { opentdbId: 13, genreId: 'entertainment', defaultSubGenre: 'film' },
+  { opentdbId: 14, genreId: 'entertainment', defaultSubGenre: 'television' },
   { opentdbId: 15, genreId: 'entertainment', defaultSubGenre: 'video_games' },
   { opentdbId: 16, genreId: 'entertainment', defaultSubGenre: 'video_games' },
-  { opentdbId: 26, genreId: 'entertainment', defaultSubGenre: 'celebrities' },
-  { opentdbId: 29, genreId: 'entertainment', defaultSubGenre: 'comics' },
+  { opentdbId: 26, genreId: 'entertainment', defaultSubGenre: 'film' },
+  { opentdbId: 29, genreId: 'entertainment', defaultSubGenre: 'animation' },
   { opentdbId: 31, genreId: 'entertainment', defaultSubGenre: 'animation' },
   { opentdbId: 32, genreId: 'entertainment', defaultSubGenre: 'animation' },
 
   // 6. Science & Technology
   { opentdbId: 17, genreId: 'science_technology', defaultSubGenre: 'biology' },
-  { opentdbId: 18, genreId: 'science_technology', defaultSubGenre: 'computer_science' },
-  { opentdbId: 19, genreId: 'science_technology', defaultSubGenre: 'mathematics' },
-  { opentdbId: 28, genreId: 'science_technology', defaultSubGenre: 'engineering' },
-  { opentdbId: 30, genreId: 'science_technology', defaultSubGenre: 'engineering' },
+  { opentdbId: 18, genreId: 'science_technology', defaultSubGenre: 'computers' },
+  { opentdbId: 19, genreId: 'science_technology', defaultSubGenre: 'physics_chem' },
+  { opentdbId: 28, genreId: 'science_technology', defaultSubGenre: 'inventions' },
+  { opentdbId: 30, genreId: 'science_technology', defaultSubGenre: 'inventions' },
 
   // 7. Arts & Culture
   { opentdbId: 10, genreId: 'arts_culture', defaultSubGenre: 'literature' },
-  { opentdbId: 25, genreId: 'arts_culture', defaultSubGenre: 'visual_arts' },
-  { opentdbId: 9,  genreId: 'arts_culture', defaultSubGenre: 'cultural_studies' },
+  { opentdbId: 25, genreId: 'arts_culture', defaultSubGenre: 'painting' },
+  { opentdbId: 9,  genreId: 'arts_culture', defaultSubGenre: 'general' },
 ];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -69,7 +69,7 @@ function formatOpenTdbQuestion(rawItem, index, genreId, defaultSubGenre) {
   };
 }
 
-async function fetchCategoryBatch(opentdbId, amount = 25) {
+async function fetchCategoryBatch(opentdbId, amount = 50) {
   const url = `https://opentdb.com/api.php?amount=${amount}&category=${opentdbId}&type=multiple&encode=url3986`;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
