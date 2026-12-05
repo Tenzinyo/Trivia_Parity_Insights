@@ -21,6 +21,7 @@ export function TeacherStudio({ user, profile, onClose, onLaunchLiveRoom }) {
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 
   useEffect(() => {
     if (user?.id) {
@@ -29,6 +30,10 @@ export function TeacherStudio({ user, profile, onClose, onLaunchLiveRoom }) {
         .catch(() => {});
     }
   }, [user?.id]);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/api/health`).catch(()=>{})
+  },[]);
 
   async function handleGenerate(e) {
     e.preventDefault();
