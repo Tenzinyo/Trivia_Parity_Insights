@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -10,19 +10,30 @@ import { GENRES } from '../../data/genres';
 
 export function Experience() {
   const controlsRef = useRef();
+  const isUserInteracting = useRef(false);
   const phase = useGameStore((s) => s.phase);
   const selectedGenreId = useGameStore((s) => s.selectedGenreId);
   const aspect = useThree((s) => s.viewport.aspect);
 
+  // Re-enable smooth camera framing whenever phase or selected island changes
+  useEffect(() => {
+    isUserInteracting.current = false;
+  }, [phase, selectedGenreId]);
+
   useFrame((state, delta) => {
     const step = Math.min(delta * 2.5, 1);
 
-    // Scale camera distance & FOV smoothly with browser tab aspect ratio
     const narrowScale = aspect < 1.3 ? 1.3 / Math.max(aspect, 0.6) : 1;
     const targetFov = aspect < 1.2 ? 58 : 50;
     if (Math.abs(state.camera.fov - targetFov) > 0.1) {
       state.camera.fov = THREE.MathUtils.lerp(state.camera.fov, targetFov, step);
       state.camera.updateProjectionMatrix();
+    }
+
+    // Let the user freely drag, pan, and zoom once they grab the scene in IDLE/HUB mode
+    if (isUserInteracting.current) {
+      controlsRef.current?.update();
+      return;
     }
 
     const targetPos = new THREE.Vector3(0, 13 * narrowScale, 21 * narrowScale);
@@ -65,14 +76,21 @@ export function Experience() {
       />
 
       <WaterWashAndCursor />
-      <IslandGroup />
+      <IslandGroup controlsRef={controlsRef} />
       <BananaBoatRig />
 
       <OrbitControls
         ref={controlsRef}
+        makeDefault
+        enableRotate={true}
+        enablePan={true}
+        enableZoom={true}
         maxPolarAngle={Math.PI / 2.2}
         minDistance={4}
         maxDistance={55}
+        onStart={() => {
+          isUserInteracting.current = true;
+        }}
       />
     </>
   );
