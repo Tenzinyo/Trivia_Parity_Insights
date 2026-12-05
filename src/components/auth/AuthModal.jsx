@@ -9,33 +9,35 @@ export function AuthModal({ onClose }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const normalizeEmail = email.trim().toLowerCase();
-
-  if (!normalizeEmail.endsWith('.edu')) {
-    setError('Please use a valid .edu email address.');
-  }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail.endsWith('.edu')) {
+      setError('Please use a valid .edu school or university email address.');
+      return;
+    }
+
     setLoading(true);
 
     try {
       if (isSignUp) {
         const { error: signUpError } = await supabase.auth.signUp({
-          email,
+          email: normalizedEmail,
           password,
           options: {
             data: {
               role,
-              display_name: displayName.trim() || email.split('@')[0],
+              display_name: displayName.trim() || normalizedEmail.split('@')[0],
             },
           },
         });
         if (signUpError) throw signUpError;
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({
-          email,
+          email: normalizedEmail,
           password,
         });
         if (signInError) throw signInError;
@@ -92,7 +94,7 @@ export function AuthModal({ onClose }) {
 
         <input
           type="email"
-          placeholder="School or personal email"
+          placeholder="University or school email (.edu)"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -112,16 +114,21 @@ export function AuthModal({ onClose }) {
         {error && <p style={{ color: '#9e3119', margin: 0, fontSize: '0.9rem' }}>{error}</p>}
 
         <button type="submit" className="launch-btn" disabled={loading}>
-          {loading
-            ? 'Please wait...'
-            : isSignUp
-              ? `Register as ${role === 'teacher' ? 'Teacher' : 'Student'}`
-              : 'Sign In'}
+          <span>
+            {loading
+              ? 'Please wait...'
+              : isSignUp
+                ? `Register as ${role === 'teacher' ? 'Teacher' : 'Student'}`
+                : 'Sign In'}
+          </span>
         </button>
 
         <button
           type="button"
-          onClick={() => setIsSignUp(!isSignUp)}
+          onClick={() => {
+            setError('');
+            setIsSignUp(!isSignUp);
+          }}
           style={{
             background: 'none',
             border: 'none',
@@ -130,7 +137,7 @@ export function AuthModal({ onClose }) {
             color: '#2c2a26',
           }}
         >
-          {isSignUp ? 'Already have an account? Sign in' : 'Need an account? Register'}
+          <span>{isSignUp ? 'Already have an account? Sign in' : 'Need an account? Register'}</span>
         </button>
       </form>
     </div>
