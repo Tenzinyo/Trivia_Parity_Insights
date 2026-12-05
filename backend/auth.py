@@ -2,7 +2,9 @@ import os
 import httpx
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from dotenv import load_dotenv
 
+load_dotenv()
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "")
 
@@ -27,6 +29,7 @@ async def require_teacher(
         "apikey": SUPABASE_ANON_KEY,
         "Authorization": f"Bearer {token}",
     }
+    
 
     async with httpx.AsyncClient(timeout=10.0) as client:
         # 1. Verify JWT with Supabase Auth server
@@ -34,6 +37,13 @@ async def require_teacher(
         if user_res.status_code != 200:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired session.")
         user = user_res.json()
+        
+        email = user.get("email", "").strip().lower()
+        if not email.endswith(".edu"):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Only registered Teacher accounts with a .edu email can generate quizzes.",
+            )
 
         # 2. Check authoritative role in public.profiles
         prof_res = await client.get(

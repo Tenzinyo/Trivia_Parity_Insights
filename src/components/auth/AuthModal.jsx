@@ -9,6 +9,11 @@ export function AuthModal({ onClose }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const normalizeEmail = email.trim().toLowerCase();
+
+  if (!normalizeEmail.endsWith('.edu')) {
+    setError('Please use a valid .edu email address.');
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
