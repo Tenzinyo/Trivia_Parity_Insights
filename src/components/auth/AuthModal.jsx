@@ -8,11 +8,18 @@ export function AuthModal({ onClose }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [infoMessage, setInfoMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    setInfoMessage('');
+
+    if (!supabase) {
+      setError('Supabase is not connected in this build. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+      return;
+    }
 
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail.endsWith('.edu')) {
@@ -24,24 +31,47 @@ export function AuthModal({ onClose }) {
 
     try {
       if (isSignUp) {
-        const { error: signUpError } = await supabase.auth.signUp({
+        const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+        const { data, error: signUpError } = await supabase.auth.signUp({
           email: normalizedEmail,
           password,
           options: {
+            emailRedirectTo: redirectUrl,
             data: {
               role,
               display_name: displayName.trim() || normalizedEmail.split('@')[0],
             },
           },
         });
+
         if (signUpError) throw signUpError;
+
+        // Supabase returns user with empty identities if the email is already registered
+        if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          setError('An account with this .edu email already exists. Switch to Sign In below.');
+          return;
+        }
+
+        // Email confirmation is required: keep modal open and instruct the user
+        if (data?.user && !data?.session) {
+          setInfoMessage(
+            `Registration received! Please check ${normalizedEmail} (including spam/junk) and click the confirmation link before signing in.`
+          );
+          return;
+        }
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({
           email: normalizedEmail,
           password,
         });
-        if (signInError) throw signInError;
+        if (signInError) {
+          if (signInError.message?.toLowerCase().includes('email not confirmed')) {
+            throw new Error(`Please confirm your registration using the link sent to ${normalizedEmail} before signing in.`);
+          }
+          throw signInError;
+        }
       }
+
       onClose?.();
     } catch (err) {
       setError(err.message || 'Authentication failed.');
@@ -111,7 +141,26 @@ export function AuthModal({ onClose }) {
           style={{ padding: '10px', border: '1.5px solid #3b3731', background: '#fffdf7' }}
         />
 
-        {error && <p style={{ color: '#9e3119', margin: 0, fontSize: '0.9rem' }}>{error}</p>}
+        {error && (
+          <p style={{ color: '#9e3119', margin: 0, fontSize: '0.9rem', fontWeight: 'bold' }}>
+            {error}
+          </p>
+        )}
+
+        {infoMessage && (
+          <div
+            style={{
+              padding: '10px',
+              border: '1.5px solid #3b6e3c',
+              background: '#eef6ea',
+              color: '#1f4220',
+              fontSize: '0.9rem',
+              lineHeight: 1.4,
+            }}
+          >
+            {infoMessage}
+          </div>
+        )}
 
         <button type="submit" className="launch-btn" disabled={loading}>
           <span>
@@ -127,6 +176,7 @@ export function AuthModal({ onClose }) {
           type="button"
           onClick={() => {
             setError('');
+            setInfoMessage('');
             setIsSignUp(!isSignUp);
           }}
           style={{
