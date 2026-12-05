@@ -5,8 +5,12 @@ import uuid
 import httpx
 from pydantic import BaseModel, Field
 
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
-DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
 
 
 class GeneratedQuestion(BaseModel):
@@ -22,13 +26,12 @@ async def generate_quiz_questions(
     chunks: list[dict],
     num_questions: int = 10,
     difficulty: str = "medium",
-    model: str = DEFAULT_MODEL,
 ) -> list[dict]:
     if not chunks:
         return []
 
     tagged_sections = [f"[{c['source']}]\n{c['text']}" for c in chunks]
-    combined_material = "\n\n---\n\n".join(tagged_sections)[:3500]
+    combined_material = "\n\n---\n\n".join(tagged_sections)[:6000 if GROQ_API_KEY else 3500]
 
     system_prompt = (
         "You create concise classroom multiple-choice questions strictly from the provided text. "
@@ -41,29 +44,49 @@ async def generate_quiz_questions(
         f"Generate {num_questions} '{difficulty}' multiple-choice questions from:\n\n"
         f"{combined_material}"
     )
-    print(f"[Generator] Sending {len(combined_material)} chars to {model} for {num_questions} questions...")
-    
+
     async with httpx.AsyncClient(timeout=httpx.Timeout(180.0, connect=10.0)) as client:
-        response = await client.post(
-            OLLAMA_URL,
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                "format": "json",
-                "stream": False,
-                "options": {
-                    "temperature": 0.3,
-                    "num_ctx": 4096,
-                    "num_predict": 1400,
+        if GROQ_API_KEY:
+            response = await client.post(
+                GROQ_URL,
+                headers={
+                    "Authorization": f"Bearer {GROQ_API_KEY}",
+                    "Content-Type": "application/json",
                 },
-            },
-        )
-        response.raise_for_status()
-        raw_content = response.json()["message"]["content"]
-        parsed = json.loads(raw_content)
+                json={
+                    "model": GROQ_MODEL,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                    "response_format": {"type": "json_object"},
+                    "temperature": 0.3,
+                },
+            )
+            response.raise_for_status()
+            raw_content = response.json()["choices"][0]["message"]["content"]
+        else:
+            response = await client.post(
+                OLLAMA_URL,
+                json={
+                    "model": OLLAMA_MODEL,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                    "format": "json",
+                    "stream": False,
+                    "options": {
+                        "temperature": 0.3,
+                        "num_ctx": 4096,
+                        "num_predict": 1400,
+                    },
+                },
+            )
+            response.raise_for_status()
+            raw_content = response.json()["message"]["content"]
+
+    parsed = json.loads(raw_content)
 
     validated_questions = []
     for item in parsed.get("questions", [])[:num_questions]:
