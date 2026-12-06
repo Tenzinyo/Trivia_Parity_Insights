@@ -1,5 +1,7 @@
 # Trivia Archipelago — Parity Insights Classroom & 3D Trivia Platform
 
+https://tenzinyo.github.io/Trivia_Parity_Insights/
+
 An interactive 3D trivia world and real-time multiplayer classroom assessment platform built by **Parity Insights LLC**. Students can sail across genre islands in a 3D archipelago for solo practice or join live PIN-hosted classroom games, while teachers can upload lecture slides (`.pptx`), PDFs, or study notes to auto-generate cited multiple-choice quizzes using local or cloud LLMs.
 
 ---
