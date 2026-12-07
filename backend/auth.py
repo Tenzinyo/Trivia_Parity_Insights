@@ -38,12 +38,12 @@ async def require_teacher(
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired session.")
         user = user_res.json()
         
-        email = user.get("email", "").strip().lower()
-        if not email.endswith(".edu"):
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Only registered Teacher accounts with a .edu email can generate quizzes.",
-            )
+        # email = user.get("email", "").strip().lower()
+        # if not email.endswith(".edu"):
+        #     raise HTTPException(
+        #         status_code=status.HTTP_403_FORBIDDEN,
+        #         detail="Only registered Teacher accounts with a .edu email can generate quizzes.",
+        #     )
 
         # 2. Check authoritative role in public.profiles
         prof_res = await client.get(
