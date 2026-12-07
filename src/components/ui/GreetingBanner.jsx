@@ -8,10 +8,7 @@ export function GreetingBanner() {
   return (
     <div
       style={{
-        position: 'absolute',
         top: '14px',
-        left: '50%',
-        transform: 'translateX(-50%)',
         backgroundColor: '#fef9c3',
         border: '3px double #854d0e',
         borderRadius: '12px',

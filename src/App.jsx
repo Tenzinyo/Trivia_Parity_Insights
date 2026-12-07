@@ -20,6 +20,8 @@ export default function App() {
   const [showJoinPad, setShowJoinPad] = useState(false);
 
   useEffect(() => {
+    if (!supabase) return;
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
     });
@@ -34,7 +36,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!user?.id) {
+    if (!supabase || !user?.id) {
       setProfile(null);
       setShowStudio(false);
       return;
@@ -49,7 +51,9 @@ export default function App() {
   }, [user?.id]);
 
   async function handleSignOut() {
-    await supabase.auth.signOut();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
     setActiveLiveQuiz(null);
     setShowJoinPad(false);
   }
@@ -64,102 +68,152 @@ export default function App() {
         backgroundColor: '#f5f0e1',
       }}
     >
-      {/* Top-Right Classroom & Auth Bar */}
+      {/* Unified Top Header Bar (prevents banner overlap & aligns all borders) */}
       <div
         style={{
           position: 'absolute',
           top: '14px',
+          left: '16px',
           right: '16px',
           zIndex: 65,
           display: 'flex',
-          gap: '8px',
           alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
           flexWrap: 'wrap',
+          pointerEvents: 'none',
         }}
       >
-        {user ? (
-          <>
-            {profile?.role === 'teacher' && (
+        <div style={{ pointerEvents: 'auto' }}>
+          <GreetingBanner />
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            gap: '8px',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            marginLeft: 'auto',
+            pointerEvents: 'auto',
+          }}
+        >
+          {user ? (
+            <>
+              {profile?.role === 'teacher' && (
+                <button
+                  type="button"
+                  onClick={() => setShowStudio(true)}
+                  style={{
+                    height: '36px',
+                    padding: '0 14px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    boxSizing: 'border-box',
+                    borderRadius: '4px',
+                    border: '1.5px solid #3b3731',
+                    background: '#5b7a32',
+                    color: '#fcfaf2',
+                    fontFamily: 'Georgia, serif',
+                    fontWeight: 'bold',
+                    fontSize: '0.88rem',
+                    cursor: 'pointer',
+                    boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
+                  }}
+                >
+                  + Teacher Studio
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={() => setShowStudio(true)}
+                onClick={() => setShowJoinPad(true)}
                 style={{
-                  padding: '7px 14px',
+                  height: '36px',
+                  padding: '0 14px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  boxSizing: 'border-box',
+                  borderRadius: '4px',
                   border: '1.5px solid #3b3731',
-                  background: '#5b7a32',
+                  background: '#4aa7a6',
                   color: '#fcfaf2',
                   fontFamily: 'Georgia, serif',
                   fontWeight: 'bold',
+                  fontSize: '0.88rem',
                   cursor: 'pointer',
                   boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
                 }}
               >
-                + Teacher Studio
+                Join Live Room
               </button>
 
-              
-            )}
+              <span
+                style={{
+                  height: '36px',
+                  padding: '0 12px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  boxSizing: 'border-box',
+                  borderRadius: '4px',
+                  border: '1.5px solid #3b3731',
+                  background: '#f7f3e8',
+                  color: '#2c2a26',
+                  fontFamily: 'Georgia, serif',
+                  fontSize: '0.88rem',
+                  boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.18)',
+                }}
+              >
+                {profile?.display_name || user.email} ({profile?.role || '...'})
+              </span>
 
+              <button
+                type="button"
+                onClick={handleSignOut}
+                style={{
+                  height: '36px',
+                  padding: '0 12px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  boxSizing: 'border-box',
+                  borderRadius: '4px',
+                  border: '1.5px solid #3b3731',
+                  background: '#fffdf7',
+                  color: '#2c2a26',
+                  fontFamily: 'Georgia, serif',
+                  fontSize: '0.88rem',
+                  cursor: 'pointer',
+                  boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.18)',
+                }}
+              >
+                Sign Out
+              </button>
+            </>
+          ) : (
             <button
               type="button"
-              onClick={() => setShowJoinPad(true)}
+              onClick={() => setShowAuth(true)}
               style={{
-                padding: '7px 14px',
+                height: '36px',
+                padding: '0 16px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                boxSizing: 'border-box',
+                borderRadius: '4px',
                 border: '1.5px solid #3b3731',
-                background: '#4aa7a6',
-                color: '#fcfaf2',
+                background: '#f7f3e8',
+                color: '#2c2a26',
                 fontFamily: 'Georgia, serif',
                 fontWeight: 'bold',
+                fontSize: '0.88rem',
                 cursor: 'pointer',
                 boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
               }}
             >
-              Join Live Room
+              Teacher / Student Sign In
             </button>
-            <span
-              style={{
-                padding: '6px 10px',
-                border: '1px solid #3b3731',
-                background: '#f7f3e8',
-                fontSize: '0.84rem',
-              }}
-            >
-              {profile?.display_name || user.email} ({profile?.role || '...'})
-            </span>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              style={{
-                padding: '6px 10px',
-                border: '1.5px solid #3b3731',
-                background: '#fffdf7',
-                fontFamily: 'Georgia, serif',
-                cursor: 'pointer',
-              }}
-            >
-              Sign Out
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setShowAuth(true)}
-            style={{
-              padding: '8px 16px',
-              border: '1.5px solid #3b3731',
-              outline: '1px solid rgba(59, 55, 49, 0.45)',
-              outlineOffset: '2px',
-              background: '#f7f3e8',
-              color: '#2c2a26',
-              fontFamily: 'Georgia, serif',
-              fontWeight: 'bold',
-              cursor: 'pointer',
-              boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
-            }}
-          >
-            Teacher / Student Sign In
-          </button>
-        )}
+          )}
+        </div>
       </div>
 
       <Canvas shadows camera={{ position: [0, 14, 22], fov: 50 }}>
@@ -167,27 +221,27 @@ export default function App() {
         <Experience />
       </Canvas>
 
-      <GreetingBanner />
       <GenreBoardHub />
       <TriviaCard />
 
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
 
       {activeLiveQuiz && user && (
-          <TeacherLiveHost
-            quiz={activeLiveQuiz}
-            hostId={user.id}
-            onExit={() => setActiveLiveQuiz(null)}
-          />
-        )}
+        <TeacherLiveHost
+          quiz={activeLiveQuiz}
+          hostId={user.id}
+          onExit={() => setActiveLiveQuiz(null)}
+        />
+      )}
 
-        {showJoinPad && user && (
-          <StudentLivePad
-            user={user}
-            profile={profile}
-            onClose={() => setShowJoinPad(false)}
-          />
-        )}
+      {showJoinPad && user && (
+        <StudentLivePad
+          user={user}
+          profile={profile}
+          onClose={() => setShowJoinPad(false)}
+        />
+      )}
+
       {showStudio && profile?.role === 'teacher' && (
         <TeacherStudio
           user={user}
