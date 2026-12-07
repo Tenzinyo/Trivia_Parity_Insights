@@ -22,10 +22,10 @@ export function AuthModal({ onClose }) {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    if (!normalizedEmail.endsWith('.edu')) {
-      setError('Please use a valid .edu school or university email address.');
-      return;
-    }
+    // if (!normalizedEmail.endsWith('.edu')) {
+    //   setError('Please use a valid .edu school or university email address.');
+    //   return;
+    // }
 
     setLoading(true);
 
