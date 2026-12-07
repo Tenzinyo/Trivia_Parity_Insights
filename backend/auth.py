@@ -29,15 +29,17 @@ async def require_teacher(
         "apikey": SUPABASE_ANON_KEY,
         "Authorization": f"Bearer {token}",
     }
-    
 
     async with httpx.AsyncClient(timeout=10.0) as client:
         # 1. Verify JWT with Supabase Auth server
         user_res = await client.get(f"{SUPABASE_URL}/auth/v1/user", headers=headers)
         if user_res.status_code != 200:
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired session.")
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail=f"Invalid or expired session ({user_res.status_code}: {user_res.text})",
+            )
         user = user_res.json()
-        
+
         # email = user.get("email", "").strip().lower()
         # if not email.endswith(".edu"):
         #     raise HTTPException(

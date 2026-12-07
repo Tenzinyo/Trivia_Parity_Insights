@@ -51,6 +51,20 @@ export function TeacherStudio({ user, profile, onClose, onLaunchLiveRoom }) {
 
     setLoading(true);
     try {
+
+      let {data : {session}} = await supabase.auth.getSession();
+
+      // Force a refresh if the token is missing or expires within the next 60 seconds
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (!session?.access_token || (session.expires_at && session.expires_at - nowSec < 60)) {
+        const { data: refreshed } = await supabase.auth.refreshSession();
+        session = refreshed?.session ?? null;
+      }
+
+      if (!session?.access_token) {
+        throw new Error('Your session expired. Please sign out and sign back in.');
+      }
+      
       const result = await generateQuizFromBackend({
         title: title || (selectedFile ? selectedFile.name.replace(/\.[^/.]+$/, '') : 'Classroom Quiz'),
         numQuestions,

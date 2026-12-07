@@ -10,6 +10,7 @@ import { supabase } from './lib/supabase.js';
 import './App.css';
 import { TeacherLiveHost } from './components/host/TeacherLiveHost';
 import { StudentLivePad } from './components/player/StudentLivePad';
+import { useGameStore } from './state/useGameStore.js';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -18,6 +19,13 @@ export default function App() {
   const [showStudio, setShowStudio] = useState(false);
   const [activeLiveQuiz, setActiveLiveQuiz] = useState(null);
   const [showJoinPad, setShowJoinPad] = useState(false);
+
+  const phase = useGameStore((s) => s.phase);
+  const selectedGenreId = useGameStore((s) => s.selectedGenreId);
+
+  const isSoloQuizActive = phase === 'PLAYING' || phase === 'SUMMARY';
+  const isLiveQuizActive = Boolean(activeLiveQuiz || showJoinPad);
+  const showQuizBackdrop = isSoloQuizActive || isLiveQuizActive;
 
   useEffect(() => {
     if (!supabase) return;
@@ -220,6 +228,30 @@ export default function App() {
         <color attach="background" args={['#f5f0e1']} />
         <Experience />
       </Canvas>
+
+      <Canvas shadows camera={{ position: [0, 14, 22], fov: 50 }}>
+        <color attach="background" args={['#f5f0e1']} />
+        <Experience />
+      </Canvas>
+
+      {/* Dedicated Quiz Mode Background (hides the 3D islands & boat during quizzes) */}
+      {showQuizBackdrop && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 40,
+            background: isLiveQuizActive
+              ? 'radial-gradient(circle at 20% 20%, #a8e2de 0%, #e4d9b7 55%, #e0c172 100%)'
+              : 'radial-gradient(circle at 50% 15%, #d0e4a7 0%, #d1e294 60%, #e4d6b7 100%)',
+            backgroundImage: isLiveQuizActive
+              ? 'radial-gradient(#4aa7a6 0.75px, transparent 0.75px), radial-gradient(circle at 20% 20%, #e7f2f1 0%, #f5f0e1 55%, #e8dfc8 100%)'
+              : 'radial-gradient(#c8b896 0.75px, transparent 0.75px), radial-gradient(circle at 50% 15%, #fffdf7 0%, #f3ead3 60%, #e4d6b7 100%)',
+            backgroundSize: '22px 22px, 100% 100%',
+            transition: 'opacity 0.25s ease',
+          }}
+        />
+      )}
 
       <GenreBoardHub />
       <TriviaCard />
