@@ -4,6 +4,7 @@ export const useGameStore = create((set) => ({
   phase: 'GREETING', // 'GREETING' | 'SAILING' | 'GENRE_HUB' | 'PLAYING' | 'SUMMARY'
   selectedGenreId: null,
   selectedSubGenreId: null,
+  selectedRegionId: null,
   difficulty: 'easy',
   score: 0,
   mascotMood: 'WAVING', // 'WAVING' | 'IDLE' | 'CHEER' | 'OOPS'
@@ -22,9 +23,10 @@ export const useGameStore = create((set) => ({
       mascotMood: 'WAVING',
     }),
 
-  startTriviaRound: (subGenreId, difficulty) =>
+  startTriviaRound: (subGenreId, difficulty, regionId = null) =>
     set({
       selectedSubGenreId: subGenreId,
+      selectedRegionId: regionId,
       difficulty,
       phase: 'PLAYING',
       score: 0,
@@ -53,6 +55,7 @@ export const useGameStore = create((set) => ({
       phase: 'GREETING',
       selectedGenreId: null,
       selectedSubGenreId: null,
+      selectedRegionId: null,
       mascotMood: 'WAVING',
     }),
 
@@ -61,6 +64,7 @@ export const useGameStore = create((set) => ({
       phase: 'GREETING',
       selectedGenreId: null,
       selectedSubGenreId: null,
+      selectedRegionId: null,
       difficulty: 'easy',
       score: 0,
       mascotMood: 'WAVING',

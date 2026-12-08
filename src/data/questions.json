@@ -16,8 +16,8 @@
   },
   {
     "id": "geography-hard-1796346575245-1",
-    "genreId": "geography",
-    "subGenreId": "flags_borders",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "hard",
     "prompt": "With which country does France share its largest land border",
     "options": [
@@ -27,12 +27,13 @@
       "Brazil"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Brazil"
+    "explanation": "Correct answer: Brazil",
+    "regionId": "western-europe"
   },
   {
     "id": "geography-medium-1796346575245-2",
-    "genreId": "geography",
-    "subGenreId": "rivers_seas",
+    "genreId": "world-geography",
+    "subGenreId": "rivers-lakes",
     "difficulty": "medium",
     "prompt": "Where is the area commonly known as the Bermuda Triangle?",
     "options": [
@@ -47,7 +48,7 @@
   {
     "id": "geography-easy-1796346575245-3",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "easy",
     "prompt": "What is Canada's smallest province?",
     "options": [
@@ -57,7 +58,8 @@
       "Prince Edward Island"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Prince Edward Island"
+    "explanation": "Correct answer: Prince Edward Island",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-easy-1796346575245-4",
@@ -76,8 +78,8 @@
   },
   {
     "id": "geography-medium-1796346575245-5",
-    "genreId": "geography",
-    "subGenreId": "flags_borders",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "medium",
     "prompt": "How many countries does Spain have a land border with?",
     "options": [
@@ -87,12 +89,13 @@
       "3"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: 5"
+    "explanation": "Correct answer: 5",
+    "regionId": "southern-europe"
   },
   {
     "id": "geography-medium-1796346575245-6",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "What city is the Terracotta Army located in?",
     "options": [
@@ -102,12 +105,13 @@
       "Hong Kong"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: Xi'an"
+    "explanation": "Correct answer: Xi'an",
+    "regionId": "east_asia"
   },
   {
     "id": "geography-easy-1796346575245-7",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "easy",
     "prompt": "Which country was NOT part of the Soviet Union?",
     "options": [
@@ -117,12 +121,13 @@
       "Tajikistan"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer: Romania"
+    "explanation": "Correct answer: Romania",
+    "regionId": "central-asia"
   },
   {
     "id": "geography-medium-1796346575245-8",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "antarctica",
     "difficulty": "medium",
     "prompt": "What is the northernmost human settlement with year round inhabitants?",
     "options": [
@@ -132,7 +137,8 @@
       "Honningsvåg, Norway"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: Alert, Canada"
+    "explanation": "Correct answer: Alert, Canada",
+    "regionId": "antarctica-general"
   },
   {
     "id": "geography-hard-1796346575245-9",
@@ -151,8 +157,8 @@
   },
   {
     "id": "geography-medium-1796346575245-10",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "africa",
     "difficulty": "medium",
     "prompt": "The historical city Timbuktu is located in which West African country?",
     "options": [
@@ -162,12 +168,13 @@
       "Mali"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Mali"
+    "explanation": "Correct answer: Mali",
+    "regionId": "west-africa"
   },
   {
     "id": "geography-hard-1796346575245-11",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "hard",
     "prompt": "What is Canada's largest island?",
     "options": [
@@ -177,7 +184,8 @@
       "Vancouver Island"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer: Baffin Island"
+    "explanation": "Correct answer: Baffin Island",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-medium-1796346575245-12",
@@ -196,8 +204,8 @@
   },
   {
     "id": "geography-medium-1796346575245-13",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "medium",
     "prompt": "Which of the following countries banned the use of personal genetic ancestry tests?",
     "options": [
@@ -207,12 +215,13 @@
       "Germany"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Germany"
+    "explanation": "Correct answer: Germany",
+    "regionId": "western-europe"
   },
   {
     "id": "geography-hard-1796346575245-14",
-    "genreId": "geography",
-    "subGenreId": "capitals",
+    "genreId": "world-geography",
+    "subGenreId": "continents-regions",
     "difficulty": "hard",
     "prompt": "Which city is the capital of Michigan?",
     "options": [
@@ -227,7 +236,7 @@
   {
     "id": "geography-medium-1796346575245-15",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "europe",
     "difficulty": "medium",
     "prompt": "How many counties in the Republic of Ireland.",
     "options": [
@@ -237,12 +246,13 @@
       "26"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: 26"
+    "explanation": "Correct answer: 26",
+    "regionId": "western_europe"
   },
   {
     "id": "geography-easy-1796346575245-16",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "easy",
     "prompt": "The derisive acronym \"PIIGS\" refers to which of the following European countries and their economic statuses?",
     "options": [
@@ -252,7 +262,8 @@
       "Portugal, Ireland, Italy, Greece, Spain"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Portugal, Ireland, Italy, Greece, Spain"
+    "explanation": "Correct answer: Portugal, Ireland, Italy, Greece, Spain",
+    "regionId": "southern-europe"
   },
   {
     "id": "geography-easy-1796346575245-17",
@@ -271,8 +282,8 @@
   },
   {
     "id": "geography-easy-1796346575245-18",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "easy",
     "prompt": "What is the largest country, by area, that has only one time zone?",
     "options": [
@@ -282,12 +293,13 @@
       "China"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: China"
+    "explanation": "Correct answer: China",
+    "regionId": "south-asia"
   },
   {
     "id": "geography-hard-1796346575245-19",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "asia",
     "difficulty": "hard",
     "prompt": "The Hunua Ranges is located in...",
     "options": [
@@ -297,12 +309,13 @@
       "New Zealand"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: New Zealand"
+    "explanation": "Correct answer: New Zealand",
+    "regionId": "south_asia"
   },
   {
     "id": "geography-hard-1796346575245-20",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "continents-regions",
     "difficulty": "hard",
     "prompt": "What is the administrative centre and largest settlement on the Norwegian archipelago of Svalbard?",
     "options": [
@@ -317,7 +330,7 @@
   {
     "id": "geography-easy-1796346575245-21",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "easy",
     "prompt": "What is the only state in the United States that does not have a flag in a shape with 4 edges?",
     "options": [
@@ -327,12 +340,13 @@
       "Idaho"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer: Ohio"
+    "explanation": "Correct answer: Ohio",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-hard-1796346575245-22",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "hard",
     "prompt": "What is the county seat of King County, Washington?",
     "options": [
@@ -342,12 +356,13 @@
       "Seattle"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Seattle"
+    "explanation": "Correct answer: Seattle",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-hard-1796346575246-23",
-    "genreId": "geography",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "hard",
     "prompt": "What country is not a part of Scandinavia?",
     "options": [
@@ -357,12 +372,13 @@
       "Norway"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer: Finland"
+    "explanation": "Correct answer: Finland",
+    "regionId": "northern-europe"
   },
   {
     "id": "geography-medium-1796346575246-24",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "Which islands below have been claimed by both Japan and Russia?",
     "options": [
@@ -372,7 +388,8 @@
       "Chagos Islands"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer: Kuril Islands"
+    "explanation": "Correct answer: Kuril Islands",
+    "regionId": "east_asia"
   },
   {
     "id": "history-easy-1796346580871-0",
@@ -391,8 +408,8 @@
   },
   {
     "id": "history-easy-1796346580872-1",
-    "genreId": "history",
-    "subGenreId": "us_history",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "easy",
     "prompt": "In which country was the Statue of Liberty built and exported to the United States of America?",
     "options": [
@@ -402,7 +419,8 @@
       "England"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: France"
+    "explanation": "Correct answer: France",
+    "regionId": "western-europe"
   },
   {
     "id": "history-hard-1796346580873-2",
@@ -631,7 +649,7 @@
   },
   {
     "id": "history-medium-1796346580874-17",
-    "genreId": "history",
+    "genreId": "nature",
     "subGenreId": "general",
     "difficulty": "medium",
     "prompt": "The catastrophic nuclear accident that occurred in Ukraine in 1986 occurred at which power plant?",
@@ -841,8 +859,8 @@
   },
   {
     "id": "history-medium-1796346586493-6",
-    "genreId": "history",
-    "subGenreId": "modern",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "Between 1973 to 1990, what country was ruled by dictator Augusto Pinochet?",
     "options": [
@@ -852,7 +870,8 @@
       "Chile"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Chile"
+    "explanation": "Correct answer: Chile",
+    "regionId": "southeast-asia"
   },
   {
     "id": "history-medium-1796346586494-7",
@@ -1021,8 +1040,8 @@
   },
   {
     "id": "history-easy-1796346586496-18",
-    "genreId": "history",
-    "subGenreId": "us_history",
+    "genreId": "world-geography",
+    "subGenreId": "africa",
     "difficulty": "easy",
     "prompt": "Who was South Africa's first Black President?",
     "options": [
@@ -1032,7 +1051,8 @@
       "Nelson Mandela"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Nelson Mandela"
+    "explanation": "Correct answer: Nelson Mandela",
+    "regionId": "southern-africa"
   },
   {
     "id": "history-easy-1796346586497-19",
@@ -1066,8 +1086,8 @@
   },
   {
     "id": "history-medium-1796346586497-21",
-    "genreId": "history",
-    "subGenreId": "modern",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "What country saw a world record 315 million voters turn out for elections on May 20, 1991?",
     "options": [
@@ -1077,7 +1097,8 @@
       "India"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: India"
+    "explanation": "Correct answer: India",
+    "regionId": "south-asia"
   },
   {
     "id": "history-medium-1796346586497-22",
@@ -1426,8 +1447,8 @@
   },
   {
     "id": "history-hard-1796346592129-20",
-    "genreId": "history",
-    "subGenreId": "ancient",
+    "genreId": "geography",
+    "subGenreId": "rivers_seas",
     "difficulty": "hard",
     "prompt": "What was the punishment for Sysiphus's craftiness?",
     "options": [
@@ -1456,8 +1477,8 @@
   },
   {
     "id": "history-easy-1796346592129-22",
-    "genreId": "history",
-    "subGenreId": "ancient",
+    "genreId": "world-geography",
+    "subGenreId": "rivers-lakes",
     "difficulty": "easy",
     "prompt": "The greek god Poseidon was the god of what?",
     "options": [
@@ -1486,7 +1507,7 @@
   },
   {
     "id": "history-medium-1796346592129-24",
-    "genreId": "history",
+    "genreId": "nature",
     "subGenreId": "ancient",
     "difficulty": "medium",
     "prompt": "In Norse Mythology, Baldr was killed by Loki with a magical spear made from what plant?",
@@ -1726,8 +1747,8 @@
   },
   {
     "id": "sports-medium-1796346597746-15",
-    "genreId": "sports",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "Which country did Kabaddi, a contact sport involving tackling, originate from?",
     "options": [
@@ -1737,7 +1758,8 @@
       "India"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: India"
+    "explanation": "Correct answer: India",
+    "regionId": "south-asia"
   },
   {
     "id": "sports-medium-1796346597746-16",
@@ -1996,8 +2018,8 @@
   },
   {
     "id": "nature_mountains-medium-1796346604379-8",
-    "genreId": "nature_mountains",
-    "subGenreId": "wildlife",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "medium",
     "prompt": "Which dog breed is named after a region in Croatia",
     "options": [
@@ -2007,7 +2029,8 @@
       "Chihuahua "
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: Dalmatian"
+    "explanation": "Correct answer: Dalmatian",
+    "regionId": "southern-europe"
   },
   {
     "id": "nature_mountains-hard-1796346604379-9",
@@ -2056,7 +2079,7 @@
   },
   {
     "id": "nature_mountains-hard-1796346604379-12",
-    "genreId": "nature_mountains",
+    "genreId": "nature",
     "subGenreId": "wildlife",
     "difficulty": "hard",
     "prompt": "What bird is born with claws on its wing digits?",
@@ -2177,7 +2200,7 @@
   {
     "id": "nature_mountains-hard-1796346604380-20",
     "genreId": "nature_mountains",
-    "subGenreId": "peaks",
+    "subGenreId": "wildlife",
     "difficulty": "hard",
     "prompt": "Which species is a \"mountain chicken\"?",
     "options": [
@@ -2206,8 +2229,8 @@
   },
   {
     "id": "nature_mountains-hard-1796346604380-22",
-    "genreId": "nature_mountains",
-    "subGenreId": "wildlife",
+    "genreId": "world-geography",
+    "subGenreId": "rivers-lakes",
     "difficulty": "hard",
     "prompt": "Which of these is a colony of polyps and not a jellyfish?",
     "options": [
@@ -2386,8 +2409,8 @@
   },
   {
     "id": "entertainment-hard-1796346610006-9",
-    "genreId": "entertainment",
-    "subGenreId": "film",
+    "genreId": "science_technology",
+    "subGenreId": "space",
     "difficulty": "hard",
     "prompt": "According to \"Star Wars\" lore, which planet does Obi-Wan Kenobi come from?",
     "options": [
@@ -2701,8 +2724,8 @@
   },
   {
     "id": "entertainment-medium-1796346615621-5",
-    "genreId": "entertainment",
-    "subGenreId": "music",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "medium",
     "prompt": "From which country does the piano originate?",
     "options": [
@@ -2712,7 +2735,8 @@
       "Germany"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: Italy"
+    "explanation": "Correct answer: Italy",
+    "regionId": "western-europe"
   },
   {
     "id": "entertainment-medium-1796346615621-6",
@@ -2761,8 +2785,8 @@
   },
   {
     "id": "entertainment-medium-1796346615624-9",
-    "genreId": "entertainment",
-    "subGenreId": "music",
+    "genreId": "world-geography",
+    "subGenreId": "north-america",
     "difficulty": "medium",
     "prompt": "EDM record label Monstercat is based in which country?",
     "options": [
@@ -2772,7 +2796,8 @@
       "United States"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer: Canada"
+    "explanation": "Correct answer: Canada",
+    "regionId": "northern-america"
   },
   {
     "id": "entertainment-easy-1796346615624-10",
@@ -3271,8 +3296,8 @@
   },
   {
     "id": "entertainment-medium-1796346621232-18",
-    "genreId": "entertainment",
-    "subGenreId": "film",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "medium",
     "prompt": "The musical \"Dirty Rotten Scoundrels\" is set in what country?",
     "options": [
@@ -3282,7 +3307,8 @@
       "France"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: France"
+    "explanation": "Correct answer: France",
+    "regionId": "western-europe"
   },
   {
     "id": "entertainment-medium-1796346621233-19",
@@ -3391,8 +3417,8 @@
   },
   {
     "id": "entertainment-medium-1796346626853-1",
-    "genreId": "entertainment",
-    "subGenreId": "television",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "medium",
     "prompt": "In the Black Mirror episode \"Bandersnatch\", PAC-MAN stands for:",
     "options": [
@@ -4651,8 +4677,8 @@
   },
   {
     "id": "entertainment-medium-1796346643698-10",
-    "genreId": "entertainment",
-    "subGenreId": "film",
+    "genreId": "science_technology",
+    "subGenreId": "space",
     "difficulty": "medium",
     "prompt": "How much weight did Chris Pratt lose for his role as Star-Lord in \"Guardians of the Galaxy\"?",
     "options": [
@@ -4936,8 +4962,8 @@
   },
   {
     "id": "entertainment-hard-1796346649323-4",
-    "genreId": "entertainment",
-    "subGenreId": "animation",
+    "genreId": "science_technology",
+    "subGenreId": "space",
     "difficulty": "hard",
     "prompt": "In the Marvel Universe, the planet of Svartalfheim is home to what race?",
     "options": [
@@ -5191,7 +5217,7 @@
   },
   {
     "id": "entertainment-medium-1796346649325-21",
-    "genreId": "entertainment",
+    "genreId": "science",
     "subGenreId": "animation",
     "difficulty": "medium",
     "prompt": "In Marvel comics, which of the following is not one of the infinity stones?",
@@ -5296,8 +5322,8 @@
   },
   {
     "id": "entertainment-medium-1796346789422-3",
-    "genreId": "entertainment",
-    "subGenreId": "animation",
+    "genreId": "nature_mountains",
+    "subGenreId": "peaks",
     "difficulty": "medium",
     "prompt": "Aoi Miyamori is the production manager of what anime in \"Shirobako\"?",
     "options": [
@@ -5307,7 +5333,8 @@
       "Angel Beats!"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: The Third Aerial Girls Squad"
+    "explanation": "Correct answer: The Third Aerial Girls Squad",
+    "regionId": "andean-states"
   },
   {
     "id": "entertainment-medium-1796346789422-4",
@@ -5506,8 +5533,8 @@
   },
   {
     "id": "entertainment-hard-1796346789423-17",
-    "genreId": "entertainment",
-    "subGenreId": "animation",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "hard",
     "prompt": "Which of the following countries does \"JoJo's Bizarre Adventure: Stardust Crusaders\" not take place in?",
     "options": [
@@ -5517,7 +5544,8 @@
       "Egypt"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer: Philippines"
+    "explanation": "Correct answer: Philippines",
+    "regionId": "south-asia"
   },
   {
     "id": "entertainment-hard-1796346789423-18",
@@ -5971,8 +5999,8 @@
   },
   {
     "id": "entertainment-hard-1796346795039-23",
-    "genreId": "entertainment",
-    "subGenreId": "animation",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "hard",
     "prompt": "In \"Gravity Falls\", what does Quentin Trembley do when he is driven out from the White House?",
     "options": [
@@ -6017,7 +6045,7 @@
   {
     "id": "science_technology-hard-1796346800660-1",
     "genreId": "science_technology",
-    "subGenreId": "biology",
+    "subGenreId": "physics_chem",
     "difficulty": "hard",
     "prompt": "How many types of quarks are there in the standard model of physics?",
     "options": [
@@ -6586,7 +6614,7 @@
   },
   {
     "id": "science_technology-easy-1796346806287-14",
-    "genreId": "science_technology",
+    "genreId": "science",
     "subGenreId": "computers",
     "difficulty": "easy",
     "prompt": "Which computer hardware device provides an interface for all other connected devices to communicate?",
@@ -6661,7 +6689,7 @@
   },
   {
     "id": "science_technology-medium-1796346806287-19",
-    "genreId": "science_technology",
+    "genreId": "science",
     "subGenreId": "computers",
     "difficulty": "medium",
     "prompt": "On which computer hardware device is the BIOS chip located?",
@@ -6692,7 +6720,7 @@
   {
     "id": "science_technology-hard-1796346806288-21",
     "genreId": "science_technology",
-    "subGenreId": "inventions",
+    "subGenreId": "physics_chem",
     "difficulty": "hard",
     "prompt": "Who is the original author of the realtime physics engine called PhysX?",
     "options": [
@@ -6736,7 +6764,7 @@
   },
   {
     "id": "science_technology-hard-1796346806288-24",
-    "genreId": "science_technology",
+    "genreId": "science",
     "subGenreId": "computers",
     "difficulty": "hard",
     "prompt": "What was the name of the first Bulgarian personal computer?",
@@ -7126,8 +7154,8 @@
   },
   {
     "id": "science_technology-medium-1796346817887-0",
-    "genreId": "science_technology",
-    "subGenreId": "inventions",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "Which country has the international vehicle registration letter 'A'?",
     "options": [
@@ -7137,7 +7165,8 @@
       "Austria"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Austria"
+    "explanation": "Correct answer: Austria",
+    "regionId": "south-asia"
   },
   {
     "id": "science_technology-easy-1796346817887-1",
@@ -7291,7 +7320,7 @@
   },
   {
     "id": "science_technology-easy-1796346817888-11",
-    "genreId": "science_technology",
+    "genreId": "science",
     "subGenreId": "inventions",
     "difficulty": "easy",
     "prompt": "Automobiles produced by Tesla Motors operate on which form of energy?",
@@ -7412,7 +7441,7 @@
   {
     "id": "science_technology-easy-1796346817889-19",
     "genreId": "science_technology",
-    "subGenreId": "inventions",
+    "subGenreId": "space",
     "difficulty": "easy",
     "prompt": "Which of the following vehicles from Ford is named after a WW2 Fighter Plane?",
     "options": [
@@ -7471,8 +7500,8 @@
   },
   {
     "id": "science_technology-medium-1796346817889-23",
-    "genreId": "science_technology",
-    "subGenreId": "inventions",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "What country is the Hussarya supercar, made by the car manufacturer \"Arrinera\", assembled in?",
     "options": [
@@ -7482,7 +7511,8 @@
       "Poland"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Poland"
+    "explanation": "Correct answer: Poland",
+    "regionId": "east-asia"
   },
   {
     "id": "science_technology-medium-1796346817890-24",
@@ -7512,7 +7542,8 @@
       "United States of America"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: Canada"
+    "explanation": "Correct answer: Canada",
+    "regionId": "northern-america"
   },
   {
     "id": "science_technology-medium-1796346823492-1",
@@ -7561,8 +7592,8 @@
   },
   {
     "id": "science_technology-hard-1796346823492-4",
-    "genreId": "science_technology",
-    "subGenreId": "inventions",
+    "genreId": "world-geography",
+    "subGenreId": "continents-regions",
     "difficulty": "hard",
     "prompt": "Which of the following cellular device companies is NOT headquartered in Asia?",
     "options": [
@@ -7681,8 +7712,8 @@
   },
   {
     "id": "science_technology-easy-1796346823493-12",
-    "genreId": "science_technology",
-    "subGenreId": "inventions",
+    "genreId": "world-geography",
+    "subGenreId": "rivers-lakes",
     "difficulty": "easy",
     "prompt": "Which virtual assistant is developed by Amazon?",
     "options": [
@@ -8191,8 +8222,8 @@
   },
   {
     "id": "arts_culture-hard-1796346830185-21",
-    "genreId": "arts_culture",
-    "subGenreId": "literature",
+    "genreId": "world-geography",
+    "subGenreId": "continents-regions",
     "difficulty": "hard",
     "prompt": "In the Magic: The Gathering universe,  the Antiquities, Ice Age, and Alliances expansions take place on which continent?",
     "options": [
@@ -8296,8 +8327,8 @@
   },
   {
     "id": "arts_culture-easy-1796346835804-3",
-    "genreId": "arts_culture",
-    "subGenreId": "architecture",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "easy",
     "prompt": "What is a fundamental element of the Gothic style of architecture?",
     "options": [
@@ -8551,8 +8582,8 @@
   },
   {
     "id": "arts_culture-hard-1796346835806-20",
-    "genreId": "arts_culture",
-    "subGenreId": "painting",
+    "genreId": "world-geography",
+    "subGenreId": "europe",
     "difficulty": "hard",
     "prompt": "Paul Gauguin moved to which country in 1895?",
     "options": [
@@ -8562,7 +8593,8 @@
       "Tahiti"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Tahiti"
+    "explanation": "Correct answer: Tahiti",
+    "regionId": "western-europe"
   },
   {
     "id": "arts_culture-medium-1796346835806-21",
@@ -8761,8 +8793,8 @@
   },
   {
     "id": "arts_culture-hard-1796346841411-9",
-    "genreId": "arts_culture",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "asia",
     "difficulty": "hard",
     "prompt": "What was the third country to have a McDonald's restaurant?",
     "options": [
@@ -8772,7 +8804,8 @@
       "France"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: Costa Rica"
+    "explanation": "Correct answer: Costa Rica",
+    "regionId": "east-asia"
   },
   {
     "id": "arts_culture-medium-1796346841411-10",
@@ -8881,8 +8914,8 @@
   },
   {
     "id": "arts_culture-easy-1796346841412-17",
-    "genreId": "arts_culture",
-    "subGenreId": "general",
+    "genreId": "world-geography",
+    "subGenreId": "continents-regions",
     "difficulty": "easy",
     "prompt": "Which American-owned brewery led the country in sales by volume in 2015?",
     "options": [

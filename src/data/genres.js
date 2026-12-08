@@ -18,6 +18,15 @@ export const GENRES = [
       { id: 'rivers_seas', label: 'Rivers, Lakes & Seas' },
       { id: 'landmarks', label: 'Famous Landmarks' },
       { id: 'flags_borders', label: 'Flags & Borders' },
+      { id: 'asia', label: 'Asia' },
+      { id: 'europe', label: 'Europe' },
+      { id: 'africa', label: 'Africa' },
+      { id: 'south_america', label: 'South America' },
+      { id: 'north_america', label: 'North America' },
+      { id: 'antarctica', label: 'Antarctica' },
+      { id: 'australia', label: 'Australia' },
+
+
     ],
   },
   {

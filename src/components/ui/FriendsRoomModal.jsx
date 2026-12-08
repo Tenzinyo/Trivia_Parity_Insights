@@ -1,15 +1,50 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { fetchTeacherQuizzes } from '../../services/quizAPI.js';
-import { GENRES } from '../../data/genres.js';
+import * as genresModule from '../../data/genres.js';
 import { QUESTIONS } from '../../data/questions.js';
 
+function formatGenreLabel(id) {
+  return String(id)
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
-  const [sourceTab, setSourceTab] = useState('islands'); // 'islands' | 'saved'
-  const [selectedGenreId, setSelectedGenreId] = useState(GENRES?.[0]?.id || 'geography');
+  const islandTopics = useMemo(() => {
+    const rawGenres =
+      genresModule.GENRES ||
+      genresModule.ISLAND_GENRES ||
+      genresModule.default ||
+      [];
+
+    if (Array.isArray(rawGenres) && rawGenres.length > 0) {
+      return rawGenres.map((g) => ({
+        id: g.id,
+        label: g.name || g.title || g.label || formatGenreLabel(g.id),
+      }));
+    }
+
+    const uniqueIds = Array.from(
+      new Set((QUESTIONS || []).map((q) => q.genreId).filter(Boolean))
+    );
+    return uniqueIds.map((id) => ({
+      id,
+      label: formatGenreLabel(id),
+    }));
+  }, []);
+
+  const [sourceTab, setSourceTab] = useState('islands');
+  const [selectedGenreId, setSelectedGenreId] = useState('');
   const [difficulty, setDifficulty] = useState('medium');
   const [questionCount, setQuestionCount] = useState(8);
   const [savedDecks, setSavedDecks] = useState([]);
   const [selectedDeckId, setSelectedDeckId] = useState('');
+
+  useEffect(() => {
+    if (!selectedGenreId && islandTopics.length > 0) {
+      setSelectedGenreId(islandTopics[0].id);
+    }
+  }, [islandTopics, selectedGenreId]);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -29,32 +64,39 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
       return;
     }
 
-    const genre = GENRES.find((g) => g.id === selectedGenreId) || GENRES[0];
+    const topic =
+      islandTopics.find((t) => t.id === selectedGenreId) || islandTopics[0];
+    if (!topic) return;
 
-    const genreQuestions = QUESTIONS.filter((q) => q.genreId === genre.id);
-    const exactDifficulty = genreQuestions.filter((q) => q.difficulty === difficulty);
-    const pool = exactDifficulty.length >= questionCount ? exactDifficulty : genreQuestions;
+    const genreQuestions = (QUESTIONS || []).filter(
+      (q) => q.genreId === topic.id
+    );
+    const exactDifficulty = genreQuestions.filter(
+      (q) => q.difficulty === difficulty
+    );
+    const pool =
+      exactDifficulty.length >= questionCount ? exactDifficulty : genreQuestions;
 
     const shuffled = [...pool]
       .sort(() => Math.random() - 0.5)
       .slice(0, questionCount)
       .map((q, idx) => ({
-        id: q.id || `friends-${genre.id}-${idx}`,
+        id: q.id || `friends-${topic.id}-${idx}`,
         prompt: q.prompt || q.question,
         options: q.options || q.choices,
         answerIndex: q.answerIndex ?? q.correctIndex ?? 0,
         explanation: q.explanation || '',
-        sourceReference: q.sourceReference || genre.name,
+        sourceReference: q.sourceReference || topic.label,
       }));
 
     if (!shuffled.length) {
-      alert(`No questions found for ${genre.name} yet.`);
+      alert(`No questions found for ${topic.label} yet.`);
       return;
     }
 
     onLaunchRoom({
-      id: `friends-${genre.id}-${Date.now()}`,
-      title: `${genre.name} — Friends Battle (${difficulty.toUpperCase()})`,
+      id: `friends-${topic.id}-${Date.now()}`,
+      title: `${topic.label} — Friends Battle (${difficulty.toUpperCase()})`,
       questions_json: shuffled,
     });
   }
@@ -85,8 +127,17 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
           color: '#2c2a26',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-          <h2 style={{ margin: 0, fontSize: '1.25rem' }}>Create Friends Trivia Room</h2>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '12px',
+          }}
+        >
+          <h2 style={{ margin: 0, fontSize: '1.25rem' }}>
+            Create Friends Trivia Room
+          </h2>
           <button
             type="button"
             onClick={onClose}
@@ -104,10 +155,10 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
         </div>
 
         <p style={{ margin: '0 0 14px', fontSize: '0.9rem', opacity: 0.85 }}>
-          Host a live 6-digit PIN room and compete head-to-head with friends on any island topic or study deck.
+          Host a live 6-digit PIN room and compete head-to-head with friends on
+          any island topic or study deck.
         </p>
 
-        {/* Source Switcher */}
         <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
           <button
             type="button"
@@ -155,9 +206,9 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
                 className="sketch-input"
                 style={{ marginTop: '4px' }}
               >
-                {(GENRES || []).map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.name}
+                {islandTopics.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.label}
                   </option>
                 ))}
               </select>
@@ -186,13 +237,19 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
                   max={15}
                   value={questionCount}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
-                  style={{ width: '100%', marginTop: '10px', accentColor: '#5b7a32' }}
+                  style={{
+                    width: '100%',
+                    marginTop: '10px',
+                    accentColor: '#5b7a32',
+                  }}
                 />
               </label>
             </div>
           </div>
         ) : (
-          <label style={{ display: 'block', fontWeight: 'bold', fontSize: '0.9rem' }}>
+          <label
+            style={{ display: 'block', fontWeight: 'bold', fontSize: '0.9rem' }}
+          >
             Select Your Deck
             <select
               value={selectedDeckId}

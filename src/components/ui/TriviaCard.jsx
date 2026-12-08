@@ -18,11 +18,21 @@ export function TriviaCard() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [pickedOption, setPickedOption] = useState(null);
 
-  const genre = GENRES.find((g) => g.id === selectedGenreId);
-  const deck = useMemo(
-    () => getDeckForRound(selectedGenreId, selectedSubGenreId, difficulty),
-    [selectedGenreId, selectedSubGenreId, difficulty]
-  );
+  const selectedRegionId = useGameStore((s) => s.selectedRegionId);
+
+  const genre = GENRES.find((g) => g.id === selectedGenreId); 
+  const deck = useMemo(() => {
+    if (phase !== 'PLAYING' && phase !== 'SUMMARY') return [];
+    return getDeckForRound(
+      selectedGenreId,
+      selectedSubGenreId,
+      difficulty,
+      10,
+      selectedRegionId
+    );
+  }, [phase, selectedGenreId, selectedSubGenreId, difficulty, selectedRegionId]);
+
+  
 
   if (phase !== 'PLAYING' && phase !== 'SUMMARY') return null;
   if (!genre) return null;

@@ -13,6 +13,19 @@ import { supabase } from './lib/supabase.js';
 import { useGameStore } from './state/useGameStore.js';
 import './App.css';
 
+function getOrCreateGuestId() {
+  const key = 'trivia_parity_guest_id';
+  let id = localStorage.getItem(key);
+  if (!id) {
+    id =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `guest-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+    localStorage.setItem(key, id);
+  }
+  return id;
+}
+
 export default function App() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
@@ -27,6 +40,9 @@ export default function App() {
   const isSoloQuizActive = phase === 'PLAYING' || phase === 'SUMMARY';
   const isLiveQuizActive = Boolean(activeLiveQuiz || showJoinPad);
   const showQuizBackdrop = isSoloQuizActive || isLiveQuizActive;
+
+  const [guestId] = useState(() => getOrCreateGuestId());
+  const activePlayerId = user?.id || guestId;
 
   useEffect(() => {
     if (!supabase) return;
@@ -108,79 +124,80 @@ export default function App() {
             pointerEvents: 'auto',
           }}
         >
+          {user && profile?.role === 'teacher' && (
+            <button
+              type="button"
+              onClick={() => setShowStudio(true)}
+              style={{
+                height: '36px',
+                padding: '0 14px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                boxSizing: 'border-box',
+                borderRadius: '4px',
+                border: '1.5px solid #3b3731',
+                background: '#5b7a32',
+                color: '#fcfaf2',
+                fontFamily: 'Georgia, serif',
+                fontWeight: 'bold',
+                fontSize: '0.88rem',
+                cursor: 'pointer',
+                boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
+              }}
+            >
+              + Teacher Studio
+            </button>
+          )}
+
+          {/* Always visible on the homepage (signed in OR guest) */}
+          <button
+            type="button"
+            onClick={() => setShowFriendsRoomModal(true)}
+            style={{
+              height: '36px',
+              padding: '0 14px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              boxSizing: 'border-box',
+              borderRadius: '4px',
+              border: '1.5px solid #3b3731',
+              background: '#d97724',
+              color: '#fcfaf2',
+              fontFamily: 'Georgia, serif',
+              fontWeight: 'bold',
+              fontSize: '0.88rem',
+              cursor: 'pointer',
+              boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
+            }}
+          >
+            ⚔️ Create Friends Room
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowJoinPad(true)}
+            style={{
+              height: '36px',
+              padding: '0 14px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              boxSizing: 'border-box',
+              borderRadius: '4px',
+              border: '1.5px solid #3b3731',
+              background: '#4aa7a6',
+              color: '#fcfaf2',
+              fontFamily: 'Georgia, serif',
+              fontWeight: 'bold',
+              fontSize: '0.88rem',
+              cursor: 'pointer',
+              boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
+            }}
+          >
+            Join Live Room
+          </button>
+
           {user ? (
             <>
-              {profile?.role === 'teacher' && (
-                <button
-                  type="button"
-                  onClick={() => setShowStudio(true)}
-                  style={{
-                    height: '36px',
-                    padding: '0 14px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    boxSizing: 'border-box',
-                    borderRadius: '4px',
-                    border: '1.5px solid #3b3731',
-                    background: '#5b7a32',
-                    color: '#fcfaf2',
-                    fontFamily: 'Georgia, serif',
-                    fontWeight: 'bold',
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
-                  }}
-                >
-                  + Teacher Studio
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setShowFriendsRoomModal(true)}
-                style={{
-                  height: '36px',
-                  padding: '0 14px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  boxSizing: 'border-box',
-                  borderRadius: '4px',
-                  border: '1.5px solid #3b3731',
-                  background: '#d97724',
-                  color: '#fcfaf2',
-                  fontFamily: 'Georgia, serif',
-                  fontWeight: 'bold',
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
-                }}
-              >
-                ⚔️ Create Friends Room
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowJoinPad(true)}
-                style={{
-                  height: '36px',
-                  padding: '0 14px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  boxSizing: 'border-box',
-                  borderRadius: '4px',
-                  border: '1.5px solid #3b3731',
-                  background: '#4aa7a6',
-                  color: '#fcfaf2',
-                  fontFamily: 'Georgia, serif',
-                  fontWeight: 'bold',
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
-                }}
-              >
-                Join Live Room
-              </button>
-
               <span
                 style={{
                   height: '36px',
@@ -275,17 +292,17 @@ export default function App() {
 
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
 
-      {activeLiveQuiz && user && (
+      {activeLiveQuiz && (
         <TeacherLiveHost
           quiz={activeLiveQuiz}
-          hostId={user.id}
+          hostId={activePlayerId}
           onExit={() => setActiveLiveQuiz(null)}
         />
       )}
 
-      {showJoinPad && user && (
+      {showJoinPad && (
         <StudentLivePad
-          user={user}
+          user={user || { id: activePlayerId, isGuest: true }}
           profile={profile}
           onClose={() => setShowJoinPad(false)}
         />
@@ -303,7 +320,7 @@ export default function App() {
         />
       )}
 
-      {showFriendsRoomModal && user && (
+      {showFriendsRoomModal && (
         <FriendsRoomModal
           user={user}
           onClose={() => setShowFriendsRoomModal(false)}
