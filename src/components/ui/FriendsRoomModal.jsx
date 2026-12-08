@@ -94,8 +94,14 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
       return;
     }
 
+    const generatedId =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : null;
+
     onLaunchRoom({
-      id: `friends-${topic.id}-${Date.now()}`,
+      id: generatedId,
+      isAdHoc: true,
       title: `${topic.label} — Friends Battle (${difficulty.toUpperCase()})`,
       questions_json: shuffled,
     });

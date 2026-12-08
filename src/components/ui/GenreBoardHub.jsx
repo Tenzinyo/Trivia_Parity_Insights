@@ -15,16 +15,26 @@ export function GenreBoardHub() {
   const [pickedRegion, setPickedRegion] = useState(null);
   const [pickedDifficulty, setPickedDifficulty] = useState('easy');
 
+  // Clear stale sub-genre and region selections whenever switching islands
+  useEffect(() => {
+    setPickedSubGenre(null);
+    setPickedRegion(null);
+  }, [selectedGenreId]);
+
   if (phase !== 'GENRE_HUB') return null;
 
   const genre = GENRES.find((g) => g.id === selectedGenreId);
   if (!genre) return null;
 
-  const activeContinent = pickedSubGenre ? CONTINENT_REGIONS[pickedSubGenre] : null;
+  const activeContinent =
+    selectedGenreId === 'geography' && pickedSubGenre
+      ? CONTINENT_REGIONS[pickedSubGenre]
+      : null;
 
   function handlePickSubGenre(subId) {
     setPickedSubGenre(subId);
-    const continentConfig = CONTINENT_REGIONS[subId];
+    const continentConfig =
+      selectedGenreId === 'geography' ? CONTINENT_REGIONS[subId] : null;
     setPickedRegion(continentConfig ? continentConfig.regions[0].id : null);
   }
 
