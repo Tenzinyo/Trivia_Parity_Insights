@@ -100,7 +100,7 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
         : null;
 
     onLaunchRoom({
-      id: generatedId,
+      id: null,
       isAdHoc: true,
       title: `${topic.label} — Friends Battle (${difficulty.toUpperCase()})`,
       questions_json: shuffled,
