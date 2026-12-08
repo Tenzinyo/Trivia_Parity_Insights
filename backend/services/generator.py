@@ -22,10 +22,33 @@ class GeneratedQuestion(BaseModel):
     sourceReference: str = ""
 
 
+def build_role_system_prompt(role: str, difficulty: str) -> str:
+    json_contract = (
+        "Return ONLY valid JSON with a 'questions' array of objects: "
+        "{prompt: string, options: [4 short strings], answerIndex: 0-3, "
+        "difficulty: 'easy'|'medium'|'hard', explanation: string (1 short sentence), sourceReference: string}."
+    )
+
+    if role == "teacher":
+        return (
+            "You are a university assessment designer creating formal classroom exam questions strictly from the provided text. "
+            f"Target difficulty: {difficulty}. Focus on analytical application, multi-concept synthesis, "
+            f"and rigorous, plausible distractors. {json_contract}"
+        )
+
+    return (
+        "You are an interactive study tutor creating self-practice review questions for a student strictly from the provided text. "
+        f"Target difficulty: {difficulty}. Focus on foundational concept checks, cause-and-effect intuition, "
+        "and worked self-test prompts with clear explanations—avoid formal exam phrasing and vary the angle of inquiry. "
+        f"{json_contract}"
+    )
+
+
 async def generate_quiz_questions(
     chunks: list[dict],
     num_questions: int = 10,
     difficulty: str = "medium",
+    role: str = "teacher",
 ) -> list[dict]:
     if not chunks:
         return []
@@ -33,15 +56,12 @@ async def generate_quiz_questions(
     tagged_sections = [f"[{c['source']}]\n{c['text']}" for c in chunks]
     combined_material = "\n\n---\n\n".join(tagged_sections)[:6000 if GROQ_API_KEY else 3500]
 
-    system_prompt = (
-        "You create concise classroom multiple-choice questions strictly from the provided text. "
-        "Return ONLY valid JSON with a 'questions' array of objects: "
-        "{prompt: string, options: [4 short strings], answerIndex: 0-3, "
-        "difficulty: 'easy'|'medium'|'hard', explanation: string (1 short sentence), sourceReference: string}."
-    )
+    system_prompt = build_role_system_prompt(role=role, difficulty=difficulty)
+    temperature = 0.3 if role == "teacher" else 0.8
 
+    audience_label = "formal classroom assessment" if role == "teacher" else "student self-study practice"
     user_prompt = (
-        f"Generate {num_questions} '{difficulty}' multiple-choice questions from:\n\n"
+        f"Generate {num_questions} '{difficulty}' multiple-choice questions for {audience_label} from:\n\n"
         f"{combined_material}"
     )
 
@@ -60,7 +80,7 @@ async def generate_quiz_questions(
                         {"role": "user", "content": user_prompt},
                     ],
                     "response_format": {"type": "json_object"},
-                    "temperature": 0.3,
+                    "temperature": temperature,
                 },
             )
             response.raise_for_status()
@@ -77,7 +97,7 @@ async def generate_quiz_questions(
                     "format": "json",
                     "stream": False,
                     "options": {
-                        "temperature": 0.3,
+                        "temperature": temperature,
                         "num_ctx": 4096,
                         "num_predict": 1400,
                     },

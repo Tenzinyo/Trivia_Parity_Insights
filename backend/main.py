@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from services.parser import extract_chunks
 from services.generator import generate_quiz_questions
-from auth import require_teacher
+from auth import require_user
 
 load_dotenv()
 
@@ -41,6 +41,8 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
         content={"detail": f"Backend error: {type(exc).__name__}: {exc}"},
         headers=headers,
     )
+
+
 @app.get("/api/health")
 async def health_check():
     return {"status": "ok"}
@@ -54,7 +56,7 @@ async def create_quiz_from_content(
     model: str = Form("llama3.2"),
     raw_text: Optional[str] = Form(None),
     file: Optional[UploadFile] = File(None),
-    teacher: dict = Depends(require_teacher),
+    user: dict = Depends(require_user),
 ):
     if not file and not (raw_text and raw_text.strip()):
         raise HTTPException(status_code=400, detail="Upload a file or paste study text.")
@@ -70,19 +72,24 @@ async def create_quiz_from_content(
     if not chunks:
         raise HTTPException(status_code=422, detail="Could not extract readable text from that content.")
 
+    role = user.get("role", "student")
+    max_allowed = 25 if role == "teacher" else 15
+
     questions = await generate_quiz_questions(
         chunks=chunks,
-        num_questions=max(1, min(num_questions, 25)),
+        num_questions=max(1, min(num_questions, max_allowed)),
         difficulty=difficulty,
+        role=role,
     )
 
     if not questions:
-        raise HTTPException(status_code=502, detail="Ollama returned no valid questions. Check that Ollama is running.")
+        raise HTTPException(status_code=502, detail="LLM returned no valid questions. Check API key or Ollama status.")
 
     return {
         "quizId": str(uuid.uuid4()),
         "title": title,
         "sourceFilename": source_name,
         "chunkCount": len(chunks),
+        "audienceRole": role,
         "questions": questions,
     }

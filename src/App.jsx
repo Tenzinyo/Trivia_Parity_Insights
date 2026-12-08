@@ -4,13 +4,14 @@ import { Experience } from './components/canvas/Experience.jsx';
 import { GreetingBanner } from './components/ui/GreetingBanner.jsx';
 import { GenreBoardHub } from './components/ui/GenreBoardHub.jsx';
 import { TriviaCard } from './components/ui/TriviaCard.jsx';
+import { FriendsRoomModal } from './components/ui/FriendsRoomModal.jsx';
 import { AuthModal } from './components/auth/AuthModal.jsx';
 import { TeacherStudio } from './components/studio/TeacherStudio.jsx';
+import { TeacherLiveHost } from './components/host/TeacherLiveHost.jsx';
+import { StudentLivePad } from './components/player/StudentLivePad.jsx';
 import { supabase } from './lib/supabase.js';
-import './App.css';
-import { TeacherLiveHost } from './components/host/TeacherLiveHost';
-import { StudentLivePad } from './components/player/StudentLivePad';
 import { useGameStore } from './state/useGameStore.js';
+import './App.css';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -19,9 +20,9 @@ export default function App() {
   const [showStudio, setShowStudio] = useState(false);
   const [activeLiveQuiz, setActiveLiveQuiz] = useState(null);
   const [showJoinPad, setShowJoinPad] = useState(false);
+  const [showFriendsRoomModal, setShowFriendsRoomModal] = useState(false);
 
   const phase = useGameStore((s) => s.phase);
-  const selectedGenreId = useGameStore((s) => s.selectedGenreId);
 
   const isSoloQuizActive = phase === 'PLAYING' || phase === 'SUMMARY';
   const isLiveQuizActive = Boolean(activeLiveQuiz || showJoinPad);
@@ -64,6 +65,7 @@ export default function App() {
     }
     setActiveLiveQuiz(null);
     setShowJoinPad(false);
+    setShowFriendsRoomModal(false);
   }
 
   return (
@@ -76,7 +78,7 @@ export default function App() {
         backgroundColor: '#f5f0e1',
       }}
     >
-      {/* Unified Top Header Bar (prevents banner overlap & aligns all borders) */}
+      {/* Unified Top Header Bar */}
       <div
         style={{
           position: 'absolute',
@@ -132,6 +134,29 @@ export default function App() {
                   + Teacher Studio
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={() => setShowFriendsRoomModal(true)}
+                style={{
+                  height: '36px',
+                  padding: '0 14px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  boxSizing: 'border-box',
+                  borderRadius: '4px',
+                  border: '1.5px solid #3b3731',
+                  background: '#d97724',
+                  color: '#fcfaf2',
+                  fontFamily: 'Georgia, serif',
+                  fontWeight: 'bold',
+                  fontSize: '0.88rem',
+                  cursor: 'pointer',
+                  boxShadow: '2px 3px 0px rgba(59, 55, 49, 0.25)',
+                }}
+              >
+                ⚔️ Create Friends Room
+              </button>
 
               <button
                 type="button"
@@ -229,11 +254,6 @@ export default function App() {
         <Experience />
       </Canvas>
 
-      <Canvas shadows camera={{ position: [0, 14, 22], fov: 50 }}>
-        <color attach="background" args={['#f5f0e1']} />
-        <Experience />
-      </Canvas>
-
       {/* Dedicated Quiz Mode Background (hides the 3D islands & boat during quizzes) */}
       {showQuizBackdrop && (
         <div
@@ -241,12 +261,9 @@ export default function App() {
             position: 'fixed',
             inset: 0,
             zIndex: 40,
-            background: isLiveQuizActive
-              ? 'radial-gradient(circle at 20% 20%, #a8e2de 0%, #e4d9b7 55%, #e0c172 100%)'
-              : 'radial-gradient(circle at 50% 15%, #d0e4a7 0%, #d1e294 60%, #e4d6b7 100%)',
             backgroundImage: isLiveQuizActive
-              ? 'radial-gradient(#4aa7a6 0.75px, transparent 0.75px), radial-gradient(circle at 20% 20%, #e7f2f1 0%, #f5f0e1 55%, #e8dfc8 100%)'
-              : 'radial-gradient(#c8b896 0.75px, transparent 0.75px), radial-gradient(circle at 50% 15%, #fffdf7 0%, #f3ead3 60%, #e4d6b7 100%)',
+              ? 'radial-gradient(#4aa7a6 0.75px, transparent 0.75px), radial-gradient(circle at 20% 20%, #a8e2de 0%, #e4d9b7 55%, #e0c172 100%)'
+              : 'radial-gradient(#8ca362 0.75px, transparent 0.75px), radial-gradient(circle at 50% 15%, #d0e4a7 0%, #d1e294 60%, #e4d6b7 100%)',
             backgroundSize: '22px 22px, 100% 100%',
             transition: 'opacity 0.25s ease',
           }}
@@ -282,6 +299,17 @@ export default function App() {
           onLaunchLiveRoom={(savedQuiz) => {
             setShowStudio(false);
             setActiveLiveQuiz(savedQuiz);
+          }}
+        />
+      )}
+
+      {showFriendsRoomModal && user && (
+        <FriendsRoomModal
+          user={user}
+          onClose={() => setShowFriendsRoomModal(false)}
+          onLaunchRoom={(deck) => {
+            setShowFriendsRoomModal(false);
+            setActiveLiveQuiz(deck);
           }}
         />
       )}
