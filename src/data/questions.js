@@ -1,5 +1,4 @@
 import fetchedQuestions from './questions.json';
-import fetchedQuestions from './questions.json';
 
 function deduplicateQuestions(rawQuestions) {
   const seenPrompts = new Set();
