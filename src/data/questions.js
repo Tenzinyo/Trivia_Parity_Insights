@@ -1,6 +1,26 @@
 import fetchedQuestions from './questions.json';
+import fetchedQuestions from './questions.json';
 
-export const QUESTIONS = fetchedQuestions;
+function deduplicateQuestions(rawQuestions) {
+  const seenPrompts = new Set();
+  const seenIds = new Set();
+  const unique = [];
+
+  for (const q of rawQuestions) {
+    if (!q || !q.prompt) continue;
+    const normalizedPrompt = q.prompt.trim().toLowerCase();
+    if (seenPrompts.has(normalizedPrompt)) continue;
+    if (q.id && seenIds.has(q.id)) continue;
+
+    seenPrompts.add(normalizedPrompt);
+    if (q.id) seenIds.add(q.id);
+    unique.push(q);
+  }
+
+  return unique;
+}
+
+export const QUESTIONS = deduplicateQuestions(fetchedQuestions);
 
 const CONTINENT_IDS = new Set([
   'asia',
@@ -12,6 +32,41 @@ const CONTINENT_IDS = new Set([
   'australia',
 ]);
 
+const SEEN_STORAGE_KEY = 'trivia_session_seen_ids';
+
+
+function getSessionSeenSet() {
+  try {
+    const raw = sessionStorage.getItem(SEEN_STORAGE_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function recordSessionSeen(questions) {
+  try {
+    const seen = getSessionSeenSet();
+    for (const q of questions) {
+      const key = q.id || q.prompt;
+      if (key) seen.add(key);
+    }
+    sessionStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify([...seen]));
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+}
+
+
+
+export function resetSessionSeenQuestions() {
+  try {
+    sessionStorage.removeItem(SEEN_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 function matchesSubGenre(qSubGenreId, targetSubGenreId) {
   if (!targetSubGenreId) return true;
   if (targetSubGenreId === 'continents') {
@@ -21,7 +76,39 @@ function matchesSubGenre(qSubGenreId, targetSubGenreId) {
 }
 
 function shuffle(array) {
-  return [...array].sort(() => Math.random() - 0.5);
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function pickWithoutSessionRepeats(pool, limit) {
+  const seen = getSessionSeenSet();
+  const uniqueByPrompt = [];
+  const seenInPool = new Set();
+
+  for (const q of pool) {
+    const key = q.id || q.prompt;
+    if (!key || seenInPool.has(key)) continue;
+    seenInPool.add(key);
+    uniqueByPrompt.push(q);
+  }
+
+  const unseen = uniqueByPrompt.filter((q) => !seen.has(q.id || q.prompt));
+  const alreadySeen = uniqueByPrompt.filter((q) => seen.has(q.id || q.prompt));
+
+  let selected;
+  if (unseen.length >= limit) {
+    selected = shuffle(unseen).slice(0, limit);
+  } else {
+    // Serve all unseen questions first, then pad from older rounds if needed
+    selected = [...shuffle(unseen), ...shuffle(alreadySeen)].slice(0, limit);
+  }
+
+  recordSessionSeen(selected);
+  return selected;
 }
 
 export function getDeckForRound(
@@ -42,8 +129,8 @@ export function getDeckForRound(
         q.regionId === regionId &&
         q.difficulty === difficulty
     );
-    if (exactRegion.length >= Math.min(limit, 3)) {
-      return shuffle(exactRegion).slice(0, limit);
+    if (exactRegion.length >= limit) {
+      return pickWithoutSessionRepeats(exactRegion, limit);
     }
 
     // 2. Fallback within the same specific region across any difficulty
@@ -54,7 +141,7 @@ export function getDeckForRound(
         q.regionId === regionId
     );
     if (anyDiffRegion.length > 0) {
-      return shuffle(anyDiffRegion).slice(0, limit);
+      return pickWithoutSessionRepeats(anyDiffRegion, limit);
     }
   }
 
@@ -65,17 +152,22 @@ export function getDeckForRound(
       matchesSubGenre(q.subGenreId, subGenreId) &&
       q.difficulty === difficulty
   );
-  if (exactContinent.length >= Math.min(limit, 3)) {
-    return shuffle(exactContinent).slice(0, limit);
+  if (exactContinent.length >= limit) {
+    return pickWithoutSessionRepeats(exactContinent, limit);
   }
 
   const continentPool = QUESTIONS.filter(
     (q) => q.genreId === genreId && matchesSubGenre(q.subGenreId, subGenreId)
   );
   if (continentPool.length > 0) {
-    return shuffle(continentPool).slice(0, limit);
+    return pickWithoutSessionRepeats(continentPool, limit);
   }
 
-  // 4. Last-resort fallback: Any question from the active island genre
-  return shuffle(QUESTIONS.filter((q) => q.genreId === genreId)).slice(0, limit);
+  // 4. Last-resort fallback: ONLY when no specific continent/sub-genre was selected
+  if (!subGenreId || subGenreId === 'continents') {
+    const genrePool = QUESTIONS.filter((q) => q.genreId === genreId);
+    return pickWithoutSessionRepeats(genrePool, limit);
+  }
+
+  return [];
 }

@@ -1,8 +1,8 @@
 [
   {
     "id": "geography-medium-1796346575243-0",
-    "genreId": "world-geography",
-    "subGenreId": "rivers-lakes",
+    "genreId": "geography",
+    "subGenreId": "rivers_seas",
     "difficulty": "medium",
     "prompt": "Which is the world's longest river?",
     "options": [
@@ -48,7 +48,7 @@
   {
     "id": "geography-easy-1796346575245-3",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "easy",
     "prompt": "What is Canada's smallest province?",
     "options": [
@@ -58,7 +58,8 @@
       "Prince Edward Island"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Prince Edward Island"
+    "explanation": "Correct answer: Prince Edward Island",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-easy-1796346575245-4",
@@ -94,7 +95,7 @@
   {
     "id": "geography-medium-1796346575245-6",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "What city is the Terracotta Army located in?",
     "options": [
@@ -104,7 +105,8 @@
       "Hong Kong"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer: Xi'an"
+    "explanation": "Correct answer: Xi'an",
+    "regionId": "east_asia"
   },
   {
     "id": "geography-easy-1796346575245-7",
@@ -172,7 +174,7 @@
   {
     "id": "geography-hard-1796346575245-11",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "hard",
     "prompt": "What is Canada's largest island?",
     "options": [
@@ -182,12 +184,13 @@
       "Vancouver Island"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer: Baffin Island"
+    "explanation": "Correct answer: Baffin Island",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-medium-1796346575245-12",
-    "genreId": "world-geography",
-    "subGenreId": "rivers-lakes",
+    "genreId": "geography",
+    "subGenreId": "rivers_seas",
     "difficulty": "medium",
     "prompt": "Where is the Volga River?",
     "options": [
@@ -233,7 +236,7 @@
   {
     "id": "geography-medium-1796346575245-15",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "europe",
     "difficulty": "medium",
     "prompt": "How many counties in the Republic of Ireland.",
     "options": [
@@ -243,7 +246,8 @@
       "26"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: 26"
+    "explanation": "Correct answer: 26",
+    "regionId": "western_europe"
   },
   {
     "id": "geography-easy-1796346575245-16",
@@ -295,7 +299,7 @@
   {
     "id": "geography-hard-1796346575245-19",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "asia",
     "difficulty": "hard",
     "prompt": "The Hunua Ranges is located in...",
     "options": [
@@ -305,7 +309,8 @@
       "New Zealand"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: New Zealand"
+    "explanation": "Correct answer: New Zealand",
+    "regionId": "south_asia"
   },
   {
     "id": "geography-hard-1796346575245-20",
@@ -325,7 +330,7 @@
   {
     "id": "geography-easy-1796346575245-21",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "easy",
     "prompt": "What is the only state in the United States that does not have a flag in a shape with 4 edges?",
     "options": [
@@ -335,12 +340,13 @@
       "Idaho"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer: Ohio"
+    "explanation": "Correct answer: Ohio",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-hard-1796346575245-22",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "north_america",
     "difficulty": "hard",
     "prompt": "What is the county seat of King County, Washington?",
     "options": [
@@ -350,7 +356,8 @@
       "Seattle"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer: Seattle"
+    "explanation": "Correct answer: Seattle",
+    "regionId": "northern_america"
   },
   {
     "id": "geography-hard-1796346575246-23",
@@ -371,7 +378,7 @@
   {
     "id": "geography-medium-1796346575246-24",
     "genreId": "geography",
-    "subGenreId": "general",
+    "subGenreId": "asia",
     "difficulty": "medium",
     "prompt": "Which islands below have been claimed by both Japan and Russia?",
     "options": [
@@ -381,7 +388,8 @@
       "Chagos Islands"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer: Kuril Islands"
+    "explanation": "Correct answer: Kuril Islands",
+    "regionId": "east_asia"
   },
   {
     "id": "history-easy-1796346580871-0",
@@ -1439,8 +1447,8 @@
   },
   {
     "id": "history-hard-1796346592129-20",
-    "genreId": "world-geography",
-    "subGenreId": "rivers-lakes",
+    "genreId": "geography",
+    "subGenreId": "rivers_seas",
     "difficulty": "hard",
     "prompt": "What was the punishment for Sysiphus's craftiness?",
     "options": [
@@ -2041,7 +2049,7 @@
   },
   {
     "id": "nature_mountains-medium-1796346604379-10",
-    "genreId": "nature",
+    "genreId": "nature_mountains",
     "subGenreId": "wildlife",
     "difficulty": "medium",
     "prompt": "The now extinct species \"Thylacine\" was native to where?",
@@ -2116,8 +2124,8 @@
   },
   {
     "id": "nature_mountains-medium-1796346604379-15",
-    "genreId": "world-geography",
-    "subGenreId": "rivers-lakes",
+    "genreId": "nature_mountains",
+    "subGenreId": "wildlife",
     "difficulty": "medium",
     "prompt": "Which of these species is not extinct?",
     "options": [
@@ -2161,7 +2169,7 @@
   },
   {
     "id": "nature_mountains-easy-1796346604380-18",
-    "genreId": "nature",
+    "genreId": "nature_mountains",
     "subGenreId": "wildlife",
     "difficulty": "easy",
     "prompt": "Which class of animals are newts members of?",
@@ -2191,8 +2199,8 @@
   },
   {
     "id": "nature_mountains-hard-1796346604380-20",
-    "genreId": "nature",
-    "subGenreId": "peaks",
+    "genreId": "nature_mountains",
+    "subGenreId": "wildlife",
     "difficulty": "hard",
     "prompt": "Which species is a \"mountain chicken\"?",
     "options": [
@@ -2401,8 +2409,8 @@
   },
   {
     "id": "entertainment-hard-1796346610006-9",
-    "genreId": "science",
-    "subGenreId": "film",
+    "genreId": "science_technology",
+    "subGenreId": "space",
     "difficulty": "hard",
     "prompt": "According to \"Star Wars\" lore, which planet does Obi-Wan Kenobi come from?",
     "options": [
@@ -3409,8 +3417,8 @@
   },
   {
     "id": "entertainment-medium-1796346626853-1",
-    "genreId": "science",
-    "subGenreId": "television",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "medium",
     "prompt": "In the Black Mirror episode \"Bandersnatch\", PAC-MAN stands for:",
     "options": [
@@ -4669,8 +4677,8 @@
   },
   {
     "id": "entertainment-medium-1796346643698-10",
-    "genreId": "science",
-    "subGenreId": "film",
+    "genreId": "science_technology",
+    "subGenreId": "space",
     "difficulty": "medium",
     "prompt": "How much weight did Chris Pratt lose for his role as Star-Lord in \"Guardians of the Galaxy\"?",
     "options": [
@@ -4954,8 +4962,8 @@
   },
   {
     "id": "entertainment-hard-1796346649323-4",
-    "genreId": "science",
-    "subGenreId": "animation",
+    "genreId": "science_technology",
+    "subGenreId": "space",
     "difficulty": "hard",
     "prompt": "In the Marvel Universe, the planet of Svartalfheim is home to what race?",
     "options": [
@@ -5314,8 +5322,8 @@
   },
   {
     "id": "entertainment-medium-1796346789422-3",
-    "genreId": "world-geography",
-    "subGenreId": "south-america",
+    "genreId": "nature_mountains",
+    "subGenreId": "peaks",
     "difficulty": "medium",
     "prompt": "Aoi Miyamori is the production manager of what anime in \"Shirobako\"?",
     "options": [
@@ -5991,8 +5999,8 @@
   },
   {
     "id": "entertainment-hard-1796346795039-23",
-    "genreId": "science",
-    "subGenreId": "animation",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "hard",
     "prompt": "In \"Gravity Falls\", what does Quentin Trembley do when he is driven out from the White House?",
     "options": [
@@ -6021,7 +6029,7 @@
   },
   {
     "id": "science_technology-easy-1796346800658-0",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "physics_chem",
     "difficulty": "easy",
     "prompt": "What is the chemical makeup of water?",
@@ -6036,8 +6044,8 @@
   },
   {
     "id": "science_technology-hard-1796346800660-1",
-    "genreId": "science",
-    "subGenreId": "biology",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "hard",
     "prompt": "How many types of quarks are there in the standard model of physics?",
     "options": [
@@ -6051,7 +6059,7 @@
   },
   {
     "id": "science_technology-medium-1796346800660-2",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "physics_chem",
     "difficulty": "medium",
     "prompt": "What is the atomic number of the element Strontium?",
@@ -6141,7 +6149,7 @@
   },
   {
     "id": "science_technology-easy-1796346800661-8",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "biology",
     "difficulty": "easy",
     "prompt": "What is the \"powerhouse\" of the Eukaryotic animal cell?",
@@ -6186,7 +6194,7 @@
   },
   {
     "id": "science_technology-easy-1796346800663-11",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "physics_chem",
     "difficulty": "easy",
     "prompt": "Which element has the chemical symbol 'Fe'?",
@@ -6321,7 +6329,7 @@
   },
   {
     "id": "science_technology-medium-1796346800665-20",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "physics_chem",
     "difficulty": "medium",
     "prompt": "Along with Oxygen, which element is primarily responsible for the sky appearing blue?",
@@ -6351,7 +6359,7 @@
   },
   {
     "id": "science_technology-medium-1796346800665-22",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "biology",
     "difficulty": "medium",
     "prompt": "What cell organelle is known as \"the powerhouse of the cell?\"",
@@ -6471,7 +6479,7 @@
   },
   {
     "id": "science_technology-hard-1796346806286-5",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "computers",
     "difficulty": "hard",
     "prompt": "Which of the following is NOT a computer science algorithm?",
@@ -6561,7 +6569,7 @@
   },
   {
     "id": "science_technology-easy-1796346806287-11",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "computers",
     "difficulty": "easy",
     "prompt": "What does the computer software acronym JVM stand for?",
@@ -6711,8 +6719,8 @@
   },
   {
     "id": "science_technology-hard-1796346806288-21",
-    "genreId": "science",
-    "subGenreId": "inventions",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "hard",
     "prompt": "Who is the original author of the realtime physics engine called PhysX?",
     "options": [
@@ -6726,7 +6734,7 @@
   },
   {
     "id": "science_technology-easy-1796346806288-22",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "computers",
     "difficulty": "easy",
     "prompt": "What does LTS stand for in the software market?",
@@ -7432,8 +7440,8 @@
   },
   {
     "id": "science_technology-easy-1796346817889-19",
-    "genreId": "science",
-    "subGenreId": "inventions",
+    "genreId": "science_technology",
+    "subGenreId": "space",
     "difficulty": "easy",
     "prompt": "Which of the following vehicles from Ford is named after a WW2 Fighter Plane?",
     "options": [
@@ -7523,8 +7531,8 @@
   },
   {
     "id": "science_technology-medium-1796346823492-0",
-    "genreId": "world-geography",
-    "subGenreId": "north-america",
+    "genreId": "science_technology",
+    "subGenreId": "computers",
     "difficulty": "medium",
     "prompt": "Mobile hardware and software company \"Blackberry Limited\" was founded in which country?",
     "options": [
@@ -7719,7 +7727,7 @@
   },
   {
     "id": "science_technology-easy-1796346823493-13",
-    "genreId": "science",
+    "genreId": "science_technology",
     "subGenreId": "computers",
     "difficulty": "easy",
     "prompt": "What does SSD stand for in the context of computer storage?",
@@ -8319,8 +8327,8 @@
   },
   {
     "id": "arts_culture-easy-1796346835804-3",
-    "genreId": "science",
-    "subGenreId": "architecture",
+    "genreId": "science_technology",
+    "subGenreId": "physics_chem",
     "difficulty": "easy",
     "prompt": "What is a fundamental element of the Gothic style of architecture?",
     "options": [

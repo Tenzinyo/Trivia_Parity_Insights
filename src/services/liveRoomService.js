@@ -1,21 +1,28 @@
 import { supabase } from '../lib/supabase';
 
-function generateSixDigitPin() {
-  return String(Math.floor(100000 + Math.random() * 900000));
-}
+export async function createLiveRoom({
+  quizId = null,
+  hostId = null,
+  title = null,
+  questions = null,
+  timePerQuestion = 20,
+}) {
+  const pin = String(Math.floor(100000 + Math.random() * 900000));
 
-export async function createLiveRoom({ quizId, hostId, timePerQuestion = 20 }) {
-  const pin = generateSixDigitPin();
   const { data, error } = await supabase
     .from('game_rooms')
-    .insert({
-      pin,
-      quiz_id: quizId,
-      host_id: hostId,
-      status: 'LOBBY',
-      current_question_index: 0,
-      time_per_question: timePerQuestion,
-    })
+    .insert([
+      {
+        pin,
+        quiz_id: quizId || null,
+        host_id: hostId || null,
+        title,
+        questions_json: questions,
+        status: 'LOBBY',
+        current_question_index: 0,
+        time_per_question: timePerQuestion,
+      },
+    ])
     .select()
     .single();
 
@@ -23,33 +30,38 @@ export async function createLiveRoom({ quizId, hostId, timePerQuestion = 20 }) {
   return data;
 }
 
-export async function joinRoomByPin({ pin, userId, playerName }) {
-  const cleanPin = pin.replace(/\D/g, '').slice(0, 6);
-  const { data: room, error: roomErr } = await supabase
+export async function joinRoomByPin({ pin, userId = null, playerName }) {
+  const cleanPin = String(pin || '').trim();
+
+  // Left join quizzes(*) so ad-hoc Friends Rooms (quiz_id = null) still return
+  const { data: room, error: roomError } = await supabase
     .from('game_rooms')
-    .select('*, quizzes(id, title, questions_json)')
+    .select('*, quizzes(*)')
     .eq('pin', cleanPin)
     .neq('status', 'PODIUM')
     .single();
 
-  if (roomErr || !room) {
-    throw new Error('Room PIN not found or game has already ended.');
+  if (roomError || !room) {
+    throw new Error('Room not found or already ended.');
   }
 
-  const { data: player, error: playerErr } = await supabase
+  const { data: player, error: playerError } = await supabase
     .from('room_players')
-    .upsert(
+    .insert([
       {
         room_id: room.id,
-        user_id: userId,
-        player_name: playerName,
+        user_id: userId || null,
+        player_name: playerName || 'Guest Sailor',
+        score: 0,
+        streak: 0,
+        last_answered_index: -1,
+        last_points_earned: 0,
       },
-      { onConflict: 'room_id,user_id' }
-    )
+    ])
     .select()
     .single();
 
-  if (playerErr) throw playerErr;
+  if (playerError) throw playerError;
   return { room, player };
 }
 
@@ -65,48 +77,35 @@ export async function advanceRoomState(roomId, updates) {
   return data;
 }
 
-export function calculateKahootPoints({ isCorrect, elapsedSec, timeLimitSec, currentStreak }) {
-  if (!isCorrect) return { points: 0, nextStreak: 0 };
-  const clampedElapsed = Math.max(0, Math.min(elapsedSec, timeLimitSec));
-  const speedRatio = 1 - clampedElapsed / Math.max(timeLimitSec, 1);
-  const speedBonus = Math.round(500 * speedRatio);
-  const streakBonus = Math.min(currentStreak * 100, 300);
-  return {
-    points: 500 + speedBonus + streakBonus,
-    nextStreak: currentStreak + 1,
-  };
-}
-
 export async function submitStudentAnswer({
   playerRow,
   questionIndex,
   selectedOptionIndex,
   correctOptionIndex,
   questionStartedAt,
-  timeLimitSec,
+  timeLimitSec = 20,
 }) {
-  if (playerRow.last_answered_index === questionIndex) {
-    return playerRow;
+  const isCorrect = selectedOptionIndex === correctOptionIndex;
+  let pointsEarned = 0;
+
+  if (isCorrect) {
+    const elapsedSec = questionStartedAt
+      ? Math.max(0, (Date.now() - new Date(questionStartedAt).getTime()) / 1000)
+      : 0;
+    const speedRatio = Math.max(0, 1 - elapsedSec / timeLimitSec);
+    pointsEarned = Math.round(500 + 500 * speedRatio);
   }
 
-  const startedMs = questionStartedAt ? new Date(questionStartedAt).getTime() : Date.now();
-  const elapsedSec = (Date.now() - startedMs) / 1000;
-  const isCorrect = selectedOptionIndex === correctOptionIndex;
-
-  const { points, nextStreak } = calculateKahootPoints({
-    isCorrect,
-    elapsedSec,
-    timeLimitSec,
-    currentStreak: playerRow.streak || 0,
-  });
+  const nextStreak = isCorrect ? (playerRow.streak || 0) + 1 : 0;
+  const nextScore = (playerRow.score || 0) + pointsEarned;
 
   const { data, error } = await supabase
     .from('room_players')
     .update({
-      score: (playerRow.score || 0) + points,
+      score: nextScore,
       streak: nextStreak,
       last_answered_index: questionIndex,
-      last_points_earned: points,
+      last_points_earned: pointsEarned,
     })
     .eq('id', playerRow.id)
     .select()

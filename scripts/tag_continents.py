@@ -7,7 +7,7 @@ QUESTIONS_PATH = Path("src/data/questions.json")
 
 REGION_PATTERNS = [
     # Asia
-    ("asia", "south_asia", [r"\bbhutan\b", r"\bindia\b", r"\bnepal\b", r"\bbangladesh\b", r"\bsri lanka\b", r"\bpakistan\b", r"\bmaldives\b", r"\bafghanistan\b", r"\bthimphu\b", r"\bnew delhi\b", r"\bkathmandu\b", r"\bdhaka\b", r"\bhimalayas\b"]),
+    ("asia", "south_asia", [r"\bbhutan\b", r"\bindia\b", r"\bnepal\b", r"\bbangladesh\b", r"\bsri lanka\b", r"\bpakistan\b", r"\bmaldives\b", r"\bafghanistan\b", r"\bthimphu\b", r"\bnew delhi\b", r"\bkathmandu\b", r"\bdhaka\b", r"\bhimalayas\b"],r"\bKabul\b" ,r"\bIslamabad\b", r"\bSri Jayawardenepura Kotte\b" ),
     ("asia", "southeast_asia", [r"\bthailand\b", r"\bvietnam\b", r"\bcambodia\b", r"\blaos\b", r"\bmyanmar\b", r"\bmalaysia\b", r"\bsingapore\b", r"\bindonesia\b", r"\bphilippines\b", r"\bbrunei\b", r"\btimor\b", r"\bbangkok\b", r"\bphnom penh\b", r"\bjakarta\b", r"\bmanila\b", r"\bmekong\b"]),
     ("asia", "east_asia", [r"\bchina\b", r"\bjapan\b", r"\bsouth korea\b", r"\bnorth korea\b", r"\btaiwan\b", r"\bmongolia\b", r"\bbeijing\b", r"\btokyo\b", r"\bseoul\b", r"\btaipei\b", r"\byangtze\b"]),
     ("asia", "northeast_asia", [r"\bsiberia\b", r"\bmanchuria\b", r"\bkorean peninsula\b", r"\bkuril\b", r"\bsakhalin\b", r"\bvladivostok\b"]),

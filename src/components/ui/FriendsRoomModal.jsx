@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchTeacherQuizzes } from '../../services/quizAPI.js';
 import * as genresModule from '../../data/genres.js';
-import { QUESTIONS } from '../../data/questions.js';
+import { QUESTIONS, getDeckForRound } from '../../data/questions.js';
 
 function formatGenreLabel(id) {
   return String(id)
@@ -36,7 +36,7 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
   const [sourceTab, setSourceTab] = useState('islands');
   const [selectedGenreId, setSelectedGenreId] = useState('');
   const [difficulty, setDifficulty] = useState('medium');
-  const [questionCount, setQuestionCount] = useState(8);
+  const [questionCount, setQuestionCount] = useState(10);
   const [savedDecks, setSavedDecks] = useState([]);
   const [selectedDeckId, setSelectedDeckId] = useState('');
 
@@ -68,36 +68,20 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
       islandTopics.find((t) => t.id === selectedGenreId) || islandTopics[0];
     if (!topic) return;
 
-    const genreQuestions = (QUESTIONS || []).filter(
-      (q) => q.genreId === topic.id
-    );
-    const exactDifficulty = genreQuestions.filter(
-      (q) => q.difficulty === difficulty
-    );
-    const pool =
-      exactDifficulty.length >= questionCount ? exactDifficulty : genreQuestions;
-
-    const shuffled = [...pool]
-      .sort(() => Math.random() - 0.5)
-      .slice(0, questionCount)
-      .map((q, idx) => ({
-        id: q.id || `friends-${topic.id}-${idx}`,
-        prompt: q.prompt || q.question,
-        options: q.options || q.choices,
-        answerIndex: q.answerIndex ?? q.correctIndex ?? 0,
-        explanation: q.explanation || '',
-        sourceReference: q.sourceReference || topic.label,
-      }));
+    const deck = getDeckForRound(topic.id, null, difficulty, questionCount);
+    const shuffled = deck.map((q) => ({
+      id: q.id || crypto.randomUUID(),
+      prompt: q.prompt || q.question,
+      options: q.options || q.choices,
+      answerIndex: q.answerIndex ?? q.correctIndex ?? 0,
+      explanation: q.explanation || '',
+      sourceReference: q.sourceReference || topic.label,
+    }));
 
     if (!shuffled.length) {
       alert(`No questions found for ${topic.label} yet.`);
       return;
     }
-
-    const generatedId =
-      typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : null;
 
     onLaunchRoom({
       id: null,
@@ -235,21 +219,30 @@ export function FriendsRoomModal({ user, onClose, onLaunchRoom }) {
                 </select>
               </label>
 
-              <label style={{ flex: 1, fontWeight: 'bold', fontSize: '0.9rem' }}>
-                Rounds ({questionCount})
-                <input
-                  type="range"
-                  min={5}
-                  max={15}
-                  value={questionCount}
-                  onChange={(e) => setQuestionCount(Number(e.target.value))}
-                  style={{
-                    width: '100%',
-                    marginTop: '10px',
-                    accentColor: '#5b7a32',
-                  }}
-                />
-              </label>
+              <div style={{ flex: 1, fontWeight: 'bold', fontSize: '0.9rem' }}>
+                Questions
+                <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
+                  {[10, 20, 30].map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      onClick={() => setQuestionCount(count)}
+                      style={{
+                        flex: 1,
+                        padding: '7px 0',
+                        border: '1.5px solid #3b3731',
+                        background: questionCount === count ? '#5b7a32' : '#fffdf7',
+                        color: questionCount === count ? '#fcfaf2' : '#2c2a26',
+                        fontFamily: 'Georgia, serif',
+                        fontWeight: 'bold',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {count}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         ) : (

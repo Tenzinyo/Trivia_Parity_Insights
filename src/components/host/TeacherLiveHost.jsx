@@ -11,16 +11,24 @@ export function TeacherLiveHost({ quiz, hostId, onExit }) {
   const questions = quiz?.questions_json || [];
   const currentQ = room ? questions[room.current_question_index] : null;
 
-  // Create room on mount
+  // Create room on mount (supports both saved quizzes and ad-hoc Friends Rooms)
   useEffect(() => {
-    if (!quiz?.id || !hostId) return;
-    createLiveRoom({ quizId: quiz.id, hostId, timePerQuestion: 20 })
+    if (!quiz) return;
+    const effectiveQuizId = quiz.isAdHoc ? null : (quiz.id ?? null);
+
+    createLiveRoom({
+      quizId: effectiveQuizId,
+      hostId: hostId ?? null,
+      title: quiz.title ?? null,
+      questions: quiz.questions_json ?? null,
+      timePerQuestion: 20,
+    })
       .then((created) => {
         setRoom(created);
         setSecondsLeft(created.time_per_question);
       })
       .catch((err) => setError(err.message));
-  }, [quiz?.id, hostId]);
+  }, [quiz, hostId]);
 
   // Subscribe to players joining & answering in real time
   useEffect(() => {

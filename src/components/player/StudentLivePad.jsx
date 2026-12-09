@@ -27,7 +27,12 @@ export function StudentLivePad({ user, profile, onClose }) {
         userId: user.id,
         playerName: profile?.display_name || user.email.split('@')[0],
       });
-      setQuiz(joinedRoom.quizzes);
+      setQuiz(
+        joinedRoom.quizzes || {
+          title: joinedRoom.title || 'Friends Battle',
+          questions_json: joinedRoom.questions_json || [],
+        }
+      );
       setRoom(joinedRoom);
       setPlayerRow(player);
     } catch (err) {
@@ -73,7 +78,7 @@ export function StudentLivePad({ user, profile, onClose }) {
     };
   }, [room?.id, user?.id]);
 
-  const questions = quiz?.questions_json || [];
+  const questions = quiz?.questions_json || room?.questions_json || [];
   const currentQ = room ? questions[room.current_question_index] : null;
   const hasAnsweredCurrent =
     room && playerRow && playerRow.last_answered_index === room.current_question_index;
@@ -101,7 +106,7 @@ export function StudentLivePad({ user, profile, onClose }) {
   return (
     <div className="trivia-modal" style={{ zIndex: 85 }}>
       <div className="trivia-header">
-        <span>{quiz ? quiz.title : 'Join Live Classroom Game'}</span>
+        <span>{quiz?.title || room?.title || 'Join Live Classroom Game'}</span>
         <button type="button" onClick={onClose} style={{ cursor: 'pointer' }}>
           ✕
         </button>
