@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useGameStore } from '../../state/useGameStore';
 import { GENRES } from '../../data/genres';
 import { CONTINENT_REGIONS } from '../../data/geographyRegions';
